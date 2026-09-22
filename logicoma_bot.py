@@ -50,10 +50,7 @@ def extraer_codigos(texto):
 # -------------------------------------------------------------
 def ejecutar_rastreo():
     historial = cargar_historial()
-
-        # Prueba temporal para verificar mensajes
-    enviar_telegram("🤖 *[Logicoma]*\n\nPrueba de comunicación exitosa. El sistema está activo.")
-
+    
     # Fuentes de monitoreo
     fuentes = [
         "https://www.reddit.com/r/CallOfDutyMobile/new.json?limit=15"
