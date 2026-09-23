@@ -1,122 +1,105 @@
 import os
-import re
-import json
 import requests
 
+DISCORD_BOT_TOKEN = os.environ.get("DISCORD_BOT_TOKEN")
 TELEGRAM_TOKEN = os.environ.get("TELEGRAM_TOKEN")
 CHAT_ID = os.environ.get("CHAT_ID")
-DISCORD_BOT_TOKEN = os.environ.get("DISCORD_BOT_TOKEN")
-
 DISCORD_CHANNEL_ID = "1363273637091606568"
-HISTORIAL_FILE = "historial.json"
 
-def enviar_telegram(texto, foto_url=None):
-    if foto_url:
-        url = f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/sendPhoto"
-        payload = {
-            "chat_id": CHAT_ID,
-            "photo": foto_url,
-            "caption": texto[:1024],
-            "parse_mode": "Markdown"
-        }
-    else:
-        url = f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/sendMessage"
-        payload = {
-            "chat_id": CHAT_ID,
-            "text": texto,
-            "parse_mode": "Markdown",
-            "disable_web_page_preview": True
-        }
-    try:
-        requests.post(url, json=payload, timeout=10)
-    except Exception as e:
-        print(f"Error enviando a Telegram: {e}")
+HISTORIAL_FILE = "mensajes_enviados.txt"
 
 def cargar_historial():
     if os.path.exists(HISTORIAL_FILE):
-        try:
-            with open(HISTORIAL_FILE, "r") as f:
-                return json.load(f)
-        except Exception:
-            return []
-    return []
+        with open(HISTORIAL_FILE, "r") as f:
+            return set(f.read().splitlines())
+    return set()
 
-def guardar_historial(historial):
-    try:
-        with open(HISTORIAL_FILE, "w") as f:
-            json.dump(historial[-100:], f)
-    except Exception as e:
-        print(f"Error guardando historial: {e}")
+def guardar_historial(ids):
+    with open(HISTORIAL_FILE, "w") as f:
+        for msg_id in ids:
+            f.write(f"{msg_id}\n")
 
-def extraer_codigos(texto):
-    patron = r'\b[A-Z0-9]{10,12}\b'
-    posibles = re.findall(patron, texto)
-    palabras_descarte = {"CALLOFDUTY", "CODMOBILE", "PROMOCODE", "ACTIVISION", "REDEMPTION"}
-    return [c for c in posibles if c not in palabras_descarte]
+def enviar_a_telegram(texto, imagen_url=None):
+    if imagen_url:
+        # Si hay imagen, usa sendPhoto con pie de foto
+        url = f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/sendPhoto"
+        data = {
+            "chat_id": CHAT_ID,
+            "photo": imagen_url,
+            "caption": texto[:1024],  # Límite de caption en Telegram
+            "parse_mode": "HTML"
+        }
+    else:
+        # Si es solo texto, usa sendMessage
+        url = f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/sendMessage"
+        data = {
+            "chat_id": CHAT_ID,
+            "text": texto,
+            "parse_mode": "HTML"
+        }
+    
+    resp = requests.post(url, json=data)
+    print(f"Status Code Telegram: {resp.status_code}")
 
-def rastrear_discord(historial):
-    if not DISCORD_BOT_TOKEN:
-        print("No se encontró DISCORD_BOT_TOKEN.")
-        return
+def obtener_mensajes_discord():
+    headers = {
+        "Authorization": f"Bot {DISCORD_BOT_TOKEN}"
+    }
+    url = f"https://discord.com/api/v10/channels/{DISCORD_CHANNEL_ID}/messages?limit=10"
+    res = requests.get(url, headers=headers)
+    
+    if res.status_code != 200:
+        print(f"Error al leer Discord: {res.status_code}")
+        return []
+        
+    return res.json()
 
-    url = f"https://discord.com/api/v10/channels/{DISCORD_CHANNEL_ID}/messages?limit=5"
-    headers = {"Authorization": f"Bot {DISCORD_BOT_TOKEN}"}
-
-    try:
-        res = requests.get(url, headers=headers, timeout=10)
-        if res.status_code == 200:
-            mensajes = res.json()
-            for msg in reversed(mensajes):
-                msg_id = msg.get("id")
-                
-                # Extraer texto normal
-                contenido = msg.get("content", "")
-                foto_url = None
-
-                # Extraer texto e imágenes de Embeds (retransmisiones de otros canales)
-                embeds = msg.get("embeds", [])
-                for embed in embeds:
-                    if "title" in embed:
-                        contenido += f"\n*{embed['title']}*\n"
-                    if "description" in embed:
-                        contenido += f"\n{embed['description']}\n"
-                    if "image" in embed and "url" in embed["image"]:
-                        foto_url = embed["image"]["url"]
-
-                contenido = contenido.strip()
-
-                if msg_id and msg_id not in historial:
-                    historial.append(msg_id)
-                    codigos = extraer_codigos(contenido)
-
-                    if codigos:
-                        for codigo in codigos:
-                            if codigo not in historial:
-                                historial.append(codigo)
-                                text_msg = (
-                                    f"🤖 *[Logicoma: Unidades de Apoyo]*\n\n"
-                                    f"🔥 ¡Código detectado en Discord!\n\n"
-                                    f"Código: `{codigo}`\n\n"
-                                    f"🔗 [Ir al Centro de Canje Oficial](https://www.callofduty.com/redemption)"
-                                )
-                                enviar_telegram(text_msg)
-                    elif contenido:
-                        resumen = contenido[:900] + ("..." if len(contenido) > 900 else "")
-                        text_msg = (
-                            f"📰 *[Logicoma: CODM Leaks & Intel]*\n\n"
-                            f"{resumen}\n\n"
-                            f"📡 *Fuente: Leakers on Duty*"
-                        )
-                        enviar_telegram(text_msg, foto_url=foto_url)
-        else:
-            print(f"Error Discord API ({res.status_code}): {res.text}")
-    except Exception as e:
-        print(f"Error conectando a Discord: {e}")
-
-def ejecutar_rastreo():
+def procesar():
     historial = cargar_historial()
-    rastrear_discord(historial)
+    mensajes = obtener_mensajes_discord()
+    
+    # Procesar desde el más antiguo al más reciente
+    for msg in reversed(mensajes):
+        msg_id = msg.get("id")
+        if msg_id in historial:
+            continue
+
+        contenido = msg.get("content", "")
+        imagen_url = None
+
+        # 1. Buscar imágenes en Embeds (común en bots de Leakers/noticias)
+        embeds = msg.get("embeds", [])
+        if embeds:
+            for emb in embeds:
+                titulo = emb.get("title", "")
+                descripcion = emb.get("description", "")
+                if titulo:
+                    contenido += f"\n<b>{titulo}</b>"
+                if descripcion:
+                    contenido += f"\n{descripcion}"
+                
+                # Extraer URL de imagen dentro del embed
+                if "image" in emb and "url" in emb["image"]:
+                    imagen_url = emb["image"]["url"]
+                elif "thumbnail" in emb and "url" in emb["thumbnail"]:
+                    imagen_url = emb["thumbnail"]["url"]
+
+        # 2. Buscar imágenes en adjuntos directos (Attachments)
+        attachments = msg.get("attachments", [])
+        if attachments and not imagen_url:
+            for att in attachments:
+                content_type = att.get("content_type", "")
+                if "image" in content_type or att.get("url", "").endswith((".png", ".jpg", ".jpeg", ".webp")):
+                    imagen_url = att.get("url")
+                    break
+
+        texto_final = f"{contenido.strip()}\n\n📡 <b>Fuente: Leakers on Duty</b>"
+
+        if contenido.strip() or imagen_url:
+            enviar_a_telegram(texto_final, imagen_url)
+            historial.add(msg_id)
+
     guardar_historial(historial)
 
 if __name__ == "__main__":
-    ejecutar_rastreo()
+    procesar()
