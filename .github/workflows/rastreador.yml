@@ -27,7 +27,7 @@ jobs:
       - name: Instalar librerías
         run: |
           python -m pip install --upgrade pip
-          pip install requests
+          pip install requests deep-translator
 
       - name: Actualizar repo antes de ejecutar
         run: |
