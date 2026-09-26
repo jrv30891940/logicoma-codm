@@ -1,5 +1,6 @@
 import os
 import requests
+from deep_translator import GoogleTranslator
 
 DISCORD_BOT_TOKEN = os.environ.get("DISCORD_BOT_TOKEN")
 TELEGRAM_TOKEN = os.environ.get("TELEGRAM_TOKEN")
@@ -22,6 +23,30 @@ def guardar_historial(ids):
     with open(HISTORIAL_FILE, "w") as f:
         for msg_id in ids:
             f.write(f"{msg_id}\n")
+
+
+def traducir(texto):
+    if not texto or not texto.strip():
+        return None
+    try:
+        traduccion = GoogleTranslator(source="en", target="es").translate(texto)
+        if traduccion.strip().lower() == texto.strip().lower():
+            return None
+        return traduccion
+    except Exception as e:
+        print(f"Error al traducir: {e}")
+        return None
+
+
+def construir_texto_final(contenido):
+    contenido = contenido.strip()
+    if not contenido:
+        return contenido
+
+    traduccion = traducir(contenido)
+    if traduccion:
+        return f"{contenido}\n\n🈳 <b>Traducción:</b>\n{traduccion}"
+    return contenido
 
 
 def enviar_texto(texto):
@@ -62,7 +87,6 @@ def enviar_media_unico(texto, imagen_url=None, video_url=None):
 
 
 def enviar_media_group(texto, medios):
-    # medios: lista de tuplas (tipo, url) donde tipo es "photo" o "video"
     url = f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/sendMediaGroup"
 
     media_payload = []
@@ -98,10 +122,8 @@ def obtener_mensajes_discord():
 
 
 def extraer_medios(msg):
-    """Devuelve una lista de tuplas (tipo, url) con todas las imágenes/videos del mensaje."""
     medios = []
 
-    # 1. Embeds (títulos, descripciones, imágenes, videos)
     embeds = msg.get("embeds", [])
     for emb in embeds:
         if "image" in emb and "url" in emb["image"]:
@@ -112,7 +134,6 @@ def extraer_medios(msg):
         if "video" in emb and "url" in emb["video"]:
             medios.append(("video", emb["video"]["url"]))
 
-    # 2. Attachments directos
     attachments = msg.get("attachments", [])
     for att in attachments:
         content_type = att.get("content_type", "") or ""
@@ -147,22 +168,24 @@ def procesar():
         if msg_id in historial:
             continue
 
-        contenido = construir_texto_embed(msg)
+        contenido_original = construir_texto_embed(msg)
         medios = extraer_medios(msg)
 
-        if not contenido and not medios:
+        if not contenido_original and not medios:
             continue
 
+        texto_final = construir_texto_final(contenido_original)
+
         if len(medios) >= 2:
-            enviar_media_group(contenido, medios)
+            enviar_media_group(texto_final, medios)
         elif len(medios) == 1:
             tipo, media_url = medios[0]
             if tipo == "video":
-                enviar_media_unico(contenido, video_url=media_url)
+                enviar_media_unico(texto_final, video_url=media_url)
             else:
-                enviar_media_unico(contenido, imagen_url=media_url)
+                enviar_media_unico(texto_final, imagen_url=media_url)
         else:
-            enviar_texto(contenido)
+            enviar_texto(texto_final)
 
         historial.add(msg_id)
 
