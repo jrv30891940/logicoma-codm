@@ -15,7 +15,8 @@ MAX_HISTORIAL = 200          # cuántos IDs recordar
 MENSAJES_A_LEER = 50         # cuántos mensajes pedir a Discord
 TIMEOUT = 20                 # segundos máximos por petición
 LIMITE_CAPTION = 1024        # límite de Telegram para pie de foto
-MAX_TEXTO = 1800             # recorte del texto original y de la traducción
+MAX_TEXTO = 1500             # máximo de caracteres del original y de la traducción
+IDIOMA_ORIGEN = "en"         # idioma de los mensajes de Discord ("auto" para detectar)
 
 EXTENSIONES_VIDEO = (".mp4", ".mov", ".webm", ".mkv", ".avi")
 EXTENSIONES_IMAGEN = (".png", ".jpg", ".jpeg", ".webp")
@@ -31,14 +32,13 @@ def cargar_historial():
 
 
 def guardar_historial(ids):
-    # Los IDs de Discord crecen con el tiempo: nos quedamos con los más recientes
     recientes = sorted(ids, key=int)[-MAX_HISTORIAL:]
     with open(HISTORIAL_FILE, "w") as f:
         for msg_id in recientes:
             f.write(f"{msg_id}\n")
 
 
-# ---------- Texto y traducción ----------
+# ---------- Formato de Discord ----------
 
 def limpiar_discord(texto):
     """Quita cosas de Discord que no se entienden fuera: emojis custom y menciones."""
@@ -53,52 +53,126 @@ def recortar(texto, limite):
     return texto if len(texto) <= limite else texto[:limite - 1] + "…"
 
 
+def quitar_markdown(texto):
+    """Texto limpio, sin símbolos de formato. Es el que se manda a traducir."""
+    texto = re.sub(r"```(?:\w+\n)?(.*?)```", r"\1", texto, flags=re.S)
+    texto = re.sub(r"`([^`\n]+)`", r"\1", texto)
+    texto = re.sub(r"\[([^\]]+)\]\((https?://[^\s)]+)\)", r"\1", texto)
+    texto = re.sub(r"\*\*\*(.+?)\*\*\*", r"\1", texto, flags=re.S)
+    texto = re.sub(r"\*\*(.+?)\*\*", r"\1", texto, flags=re.S)
+    texto = re.sub(r"__(.+?)__", r"\1", texto, flags=re.S)
+    texto = re.sub(r"~~(.+?)~~", r"\1", texto, flags=re.S)
+    texto = re.sub(r"\|\|(.+?)\|\|", r"\1", texto, flags=re.S)
+    texto = re.sub(r"\*(?!\s)(.+?)(?<!\s)\*", r"\1", texto)
+    texto = re.sub(r"(?<!\w)_(?!\s)(.+?)(?<!\s)_(?!\w)", r"\1", texto)
+    texto = re.sub(r"^#{1,3}\s+", "", texto, flags=re.M)
+    texto = re.sub(r"^>\s?", "", texto, flags=re.M)
+    return texto
+
+
+def markdown_a_html(texto):
+    """Convierte el formato de Discord a las etiquetas HTML que entiende Telegram."""
+    piezas = []  # trozos ya convertidos que no deben tocarse (código y enlaces)
+
+    def guardar(contenido_html):
+        piezas.append(contenido_html)
+        return f"\x00{len(piezas) - 1}\x00"
+
+    # 1) Bloques de código y código en línea
+    texto = re.sub(
+        r"```(?:\w+\n)?(.*?)```",
+        lambda m: guardar("<pre>" + html.escape(m.group(1).strip("\n"), quote=False) + "</pre>"),
+        texto, flags=re.S)
+    texto = re.sub(
+        r"`([^`\n]+)`",
+        lambda m: guardar("<code>" + html.escape(m.group(1), quote=False) + "</code>"),
+        texto)
+
+    # 2) Enlaces [texto](url)
+    def enlace(m):
+        url = html.escape(m.group(2).replace('"', "%22"), quote=False)
+        return guardar(f'<a href="{url}">{html.escape(m.group(1), quote=False)}</a>')
+    texto = re.sub(r"\[([^\]]+)\]\((https?://[^\s)]+)\)", enlace, texto)
+
+    # 3) Escapar el resto para que < > & no rompan Telegram
+    texto = html.escape(texto, quote=False)
+
+    # 4) Formato (de más específico a menos)
+    texto = re.sub(r"\*\*\*(.+?)\*\*\*", r"<b><i>\1</i></b>", texto, flags=re.S)
+    texto = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", texto, flags=re.S)
+    texto = re.sub(r"__(.+?)__", r"<u>\1</u>", texto, flags=re.S)
+    texto = re.sub(r"~~(.+?)~~", r"<s>\1</s>", texto, flags=re.S)
+    texto = re.sub(r"\|\|(.+?)\|\|", r"<tg-spoiler>\1</tg-spoiler>", texto, flags=re.S)
+    texto = re.sub(r"\*(?!\s)(.+?)(?<!\s)\*", r"<i>\1</i>", texto)
+    texto = re.sub(r"(?<!\w)_(?!\s)(.+?)(?<!\s)_(?!\w)", r"<i>\1</i>", texto)
+    texto = re.sub(r"^#{1,3}\s+(.+)$", r"<b>\1</b>", texto, flags=re.M)
+    texto = re.sub(r"^&gt;\s?", "", texto, flags=re.M)
+
+    # 5) Devolver el código y los enlaces guardados
+    return re.sub(r"\x00(\d+)\x00", lambda m: piezas[int(m.group(1))], texto)
+
+
+def quitar_html(texto):
+    """Plan B: deja el texto sin etiquetas, por si Telegram rechaza el formato."""
+    return html.unescape(re.sub(r"<[^>]+>", "", texto))
+
+
+# ---------- Textos y traducción ----------
+
 def traducir(texto):
     if not texto.strip():
         return None
     try:
-        traduccion = GoogleTranslator(source="auto", target="es").translate(texto[:4500])
+        traduccion = GoogleTranslator(source=IDIOMA_ORIGEN, target="es").translate(texto)
     except Exception as e:
-        print(f"Error al traducir: {type(e).__name__}")
+        print(f"Traducción: error ({type(e).__name__}): {str(e)[:200]}")
         return None
-    if not traduccion or traduccion.strip().lower() == texto.strip().lower():
+    if not traduccion:
+        print("Traducción: Google devolvió vacío")
+        return None
+    if traduccion.strip().lower() == texto.strip().lower():
+        print("Traducción: el texto es igual al original (ya en español o sin palabras)")
         return None
     return traduccion
 
 
 def extraer_textos(msg):
     """Devuelve (texto_plano, texto_html). El plano se traduce, el html se envía."""
-    plano, con_html = [], []
+    partes = []  # (texto_original_de_discord, es_titulo)
 
     contenido = limpiar_discord(msg.get("content", "")).strip()
     if contenido:
-        plano.append(contenido)
-        con_html.append(html.escape(contenido))
+        partes.append((contenido, False))
 
     for emb in msg.get("embeds", []):
-        titulo = limpiar_discord(emb.get("title", "")).strip()
-        descripcion = limpiar_discord(emb.get("description", "")).strip()
+        titulo = limpiar_discord(emb.get("title", "") or "").strip()
+        descripcion = limpiar_discord(emb.get("description", "") or "").strip()
         if titulo:
-            plano.append(titulo)
-            con_html.append(f"<b>{html.escape(titulo)}</b>")
+            partes.append((titulo, True))
         if descripcion:
-            plano.append(descripcion)
-            con_html.append(html.escape(descripcion))
+            partes.append((descripcion, False))
 
-    texto_plano = recortar("\n".join(plano), MAX_TEXTO)
-    texto_html = "\n".join(con_html)
-    # Si se recortó, usamos el plano escapado para no romper etiquetas
-    if len(texto_html) > MAX_TEXTO * 2 or len("\n".join(plano)) > MAX_TEXTO:
-        texto_html = html.escape(texto_plano)
-    return texto_plano, texto_html
+    plano, con_html = [], []
+    restante = MAX_TEXTO
+    for original, es_titulo in partes:
+        if restante <= 0:
+            break
+        original = recortar(original, restante)
+        restante -= len(original)
+
+        plano.append(quitar_markdown(original))
+        convertido = markdown_a_html(original)
+        con_html.append(f"<b>{convertido}</b>" if es_titulo else convertido)
+
+    return "\n".join(plano), "\n".join(con_html)
 
 
 def construir_texto_final(texto_plano, texto_html):
-    if not texto_plano:
-        return ""
+    if not texto_plano.strip():
+        return texto_html
     traduccion = traducir(texto_plano)
     if traduccion:
-        traduccion = html.escape(recortar(traduccion, MAX_TEXTO))
+        traduccion = html.escape(recortar(traduccion, MAX_TEXTO), quote=False)
         return f"{texto_html}\n\n🈳 <b>Traducción:</b>\n{traduccion}"
     return texto_html
 
@@ -140,10 +214,28 @@ def extraer_medios(msg):
 
 # ---------- Telegram ----------
 
+def _sin_formato(data):
+    """Copia de los datos sin HTML (plan B si Telegram no entiende las etiquetas)."""
+    nuevo = dict(data)
+    nuevo.pop("parse_mode", None)
+    for clave in ("text", "caption"):
+        if clave in nuevo:
+            nuevo[clave] = quitar_html(nuevo[clave])
+    if isinstance(nuevo.get("media"), list):
+        items = []
+        for item in nuevo["media"]:
+            item = {k: v for k, v in item.items() if k != "parse_mode"}
+            if "caption" in item:
+                item["caption"] = quitar_html(item["caption"])
+            items.append(item)
+        nuevo["media"] = items
+    return nuevo
+
+
 def telegram(metodo, data):
     """Llama a la API de Telegram. Devuelve True si salió bien."""
     url = f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/{metodo}"
-    for _ in range(3):
+    for _ in range(4):
         try:
             resp = requests.post(url, json=data, timeout=TIMEOUT)
         except requests.RequestException as e:
@@ -158,6 +250,10 @@ def telegram(metodo, data):
             espera = resp.json().get("parameters", {}).get("retry_after", 5)
             print(f"Rate limit, esperando {espera}s")
             time.sleep(min(espera, 30))
+            continue
+        if resp.status_code == 400 and "parse entities" in resp.text:
+            print("Formato HTML rechazado, reenviando sin formato")
+            data = _sin_formato(data)
             continue
 
         print(f"Telegram {metodo} falló: {resp.status_code} {resp.text[:300]}")
@@ -196,7 +292,7 @@ def enviar_medios(texto, medios):
 
     if not ok:
         # Plan B: texto + enlaces de los medios
-        enlaces = "\n".join(html.escape(url) for _, url in medios)
+        enlaces = "\n".join(html.escape(url, quote=False) for _, url in medios)
         return enviar_texto(f"{texto}\n\n{enlaces}".strip())
 
     if texto and not cabe:
@@ -214,12 +310,11 @@ def obtener_mensajes_discord():
     try:
         res = requests.get(url, headers=headers, timeout=TIMEOUT)
     except requests.RequestException as e:
-        print(f"Error de red al leer Discord: {type(e).__name__}")
-        return []
+        raise SystemExit(f"Error de red al leer Discord: {type(e).__name__}")
 
     if res.status_code != 200:
-        print(f"Error al leer Discord: {res.status_code}")
-        return []
+        # Sale en rojo en Actions y GitHub te avisa por correo
+        raise SystemExit(f"Error al leer Discord: {res.status_code}")
     return res.json()
 
 
@@ -232,7 +327,7 @@ def procesar():
     historial = cargar_historial()
     mensajes = obtener_mensajes_discord()
 
-    # Primera ejecución sin historial: no inundar el chat con 50 mensajes viejos
+    # Primera ejecución sin historial: no inundar el chat con mensajes viejos
     if not historial:
         mensajes = mensajes[:10]
 
@@ -245,7 +340,7 @@ def procesar():
             texto_plano, texto_html = extraer_textos(msg)
             medios = extraer_medios(msg)
 
-            if not texto_plano and not medios:
+            if not texto_plano.strip() and not medios:
                 historial.add(msg_id)  # mensaje vacío, no volver a mirarlo
                 continue
 
@@ -256,10 +351,9 @@ def procesar():
             else:
                 ok = enviar_texto(texto_final)
 
-            # Solo se marca como enviado si Telegram lo aceptó
             if ok:
                 historial.add(msg_id)
-            time.sleep(1)  # respirar entre mensajes
+            time.sleep(1)
     finally:
         guardar_historial(historial)
 
