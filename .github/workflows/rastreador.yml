@@ -15,24 +15,19 @@ concurrency:
 jobs:
   run-bot:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - name: Descargar repositorio
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
 
       - name: Configurar Python
-        uses: actions/setup-python@v4
+        uses: actions/setup-python@v5
         with:
-          python-version: '3.10'
+          python-version: '3.12'
+          cache: pip
 
       - name: Instalar librerías
-        run: |
-          python -m pip install --upgrade pip
-          pip install requests deep-translator
-
-      - name: Actualizar repo antes de ejecutar
-        run: |
-          git config pull.rebase false
-          git pull origin main
+        run: pip install -r requirements.txt
 
       - name: Ejecutar Logicoma
         env:
@@ -46,5 +41,9 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add mensajes_enviados.txt
-          git commit -m "Actualizar historial de mensajes enviados" || echo "Sin cambios que commitear"
-          git push
+          if git diff --cached --quiet; then
+            echo "Sin cambios que commitear"
+          else
+            git commit -m "Actualizar historial de mensajes enviados"
+            git push
+          fi
