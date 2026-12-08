@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: '*/15 * * * *'
   workflow_dispatch:
+    inputs:
+      probar_traduccion:
+        description: 'Solo probar la traducción (no envía mensajes)'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -24,15 +29,17 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+          cache: pip
 
       - name: Instalar librerías
-        run: pip install requests deep-translator
+        run: pip install -r requirements.txt
 
       - name: Ejecutar Logicoma
         env:
           DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           CHAT_ID: ${{ secrets.CHAT_ID }}
+          TEST_TRADUCCION: ${{ inputs.probar_traduccion }}
         run: python logicoma_bot.py
 
       - name: Guardar historial actualizado
