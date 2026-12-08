@@ -16,10 +16,16 @@ MENSAJES_A_LEER = 50         # cuántos mensajes pedir a Discord
 TIMEOUT = 20                 # segundos máximos por petición
 LIMITE_CAPTION = 1024        # límite de Telegram para pie de foto
 MAX_TEXTO = 1500             # máximo de caracteres del original y de la traducción
-IDIOMA_ORIGEN = "en"         # idioma de los mensajes de Discord ("auto" para detectar)
+IDIOMA_ORIGEN = "auto"       # "auto" detecta solo; o pon "en" para forzar inglés
+AVISAR_FALLO_TRADUCCION = True  # si todo falla, añade un aviso en el mensaje
 
 EXTENSIONES_VIDEO = (".mp4", ".mov", ".webm", ".mkv", ".avi")
 EXTENSIONES_IMAGEN = (".png", ".jpg", ".jpeg", ".webp")
+
+HEADERS_WEB = {
+    "User-Agent": ("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
+                   "(KHTML, like Gecko) Chrome/120.0 Safari/537.36")
+}
 
 
 # ---------- Historial ----------
@@ -117,24 +123,138 @@ def quitar_html(texto):
     return html.unescape(re.sub(r"<[^>]+>", "", texto))
 
 
-# ---------- Textos y traducción ----------
+# ---------- Traducción (3 métodos en cadena) ----------
+
+def dividir(texto, limite):
+    """Parte el texto en trozos de máximo 'limite' caracteres, respetando líneas."""
+    trozos, actual = [], ""
+    for linea in texto.split("\n"):
+        while len(linea) > limite:
+            corte = linea.rfind(" ", 0, limite)
+            if corte <= 0:
+                corte = limite
+            pieza, linea = linea[:corte], linea[corte:].lstrip()
+            if actual:
+                trozos.append(actual)
+                actual = ""
+            trozos.append(pieza)
+        if actual and len(actual) + 1 + len(linea) > limite:
+            trozos.append(actual)
+            actual = linea
+        else:
+            actual = f"{actual}\n{linea}" if actual else linea
+    if actual:
+        trozos.append(actual)
+    return trozos
+
+
+def _traducir_google_directo(texto):
+    """Método 1: endpoint público de Google. Devuelve (traducción, idioma_detectado)."""
+    partes, idioma = [], None
+    for trozo in dividir(texto, 1800):
+        r = requests.get(
+            "https://translate.googleapis.com/translate_a/single",
+            params={"client": "gtx", "sl": IDIOMA_ORIGEN, "tl": "es", "dt": "t", "q": trozo},
+            headers=HEADERS_WEB, timeout=TIMEOUT)
+        if r.status_code != 200:
+            raise RuntimeError(f"HTTP {r.status_code}")
+        datos = r.json()
+        partes.append("".join(seg[0] for seg in datos[0] if seg and seg[0]))
+        if idioma is None and len(datos) > 2 and isinstance(datos[2], str):
+            idioma = datos[2]
+    return "\n".join(partes), idioma
+
+
+def _traducir_deep_translator(texto):
+    """Método 2: la librería deep-translator (la que usabas)."""
+    partes = []
+    for trozo in dividir(texto, 4000):
+        res = GoogleTranslator(source=IDIOMA_ORIGEN, target="es").translate(trozo)
+        if not res:
+            raise RuntimeError("respuesta vacía")
+        partes.append(res)
+    return "\n".join(partes), None
+
+
+def _traducir_mymemory(texto):
+    """Método 3: API gratuita MyMemory (límite ~500 caracteres por petición)."""
+    origen = "en" if IDIOMA_ORIGEN == "auto" else IDIOMA_ORIGEN
+    partes = []
+    for trozo in dividir(texto, 400):
+        r = requests.get(
+            "https://api.mymemory.translated.net/get",
+            params={"q": trozo, "langpair": f"{origen}|es"},
+            headers=HEADERS_WEB, timeout=TIMEOUT)
+        if r.status_code != 200:
+            raise RuntimeError(f"HTTP {r.status_code}")
+        datos = r.json()
+        res = (datos.get("responseData") or {}).get("translatedText") or ""
+        if str(datos.get("responseStatus")) != "200" or not res or "MYMEMORY WARNING" in res.upper():
+            raise RuntimeError("MyMemory no devolvió traducción (¿cuota agotada?)")
+        partes.append(html.unescape(res))
+    return "\n".join(partes), None
+
+
+METODOS_TRADUCCION = [
+    ("Google directo", _traducir_google_directo),
+    ("deep-translator", _traducir_deep_translator),
+    ("MyMemory", _traducir_mymemory),
+]
+
 
 def traducir(texto):
+    """
+    Devuelve (traducción, estado). Estados:
+      "ok"    -> se tradujo bien
+      "igual" -> ya estaba en español (no hace falta traducir)
+      "fallo" -> ningún método funcionó
+    """
     if not texto.strip():
-        return None
-    try:
-        traduccion = GoogleTranslator(source=IDIOMA_ORIGEN, target="es").translate(texto)
-    except Exception as e:
-        print(f"Traducción: error ({type(e).__name__}): {str(e)[:200]}")
-        return None
-    if not traduccion:
-        print("Traducción: Google devolvió vacío")
-        return None
-    if traduccion.strip().lower() == texto.strip().lower():
-        print("Traducción: el texto es igual al original (ya en español o sin palabras)")
-        return None
-    return traduccion
+        return None, "igual"
 
+    for nombre, funcion in METODOS_TRADUCCION:
+        try:
+            resultado, idioma = funcion(texto)
+        except Exception as e:
+            # No imprimimos el mensaje completo de requests: trae la URL con el texto
+            detalle = str(e)[:150] if isinstance(e, RuntimeError) else ""
+            print(f"Traducción [{nombre}] falló: {type(e).__name__} {detalle}".strip())
+            continue
+
+        if not resultado or not resultado.strip():
+            print(f"Traducción [{nombre}] devolvió vacío")
+            continue
+
+        if (idioma and idioma.lower().startswith("es")) or \
+                resultado.strip().lower() == texto.strip().lower():
+            print(f"Traducción [{nombre}]: el texto ya estaba en español")
+            return None, "igual"
+
+        print(f"Traducción [{nombre}]: OK")
+        return resultado, "ok"
+
+    return None, "fallo"
+
+
+def probar_traduccion():
+    """Modo de prueba: prueba cada método por separado y muestra el resultado."""
+    muestra = "Hello! The new season starts tomorrow. Get ready for new rewards."
+    print(f"Texto de prueba: {muestra}\n")
+    funcionaron = 0
+    for nombre, funcion in METODOS_TRADUCCION:
+        try:
+            resultado, idioma = funcion(muestra)
+            print(f"[{nombre}] OK (idioma detectado: {idioma}) -> {resultado}")
+            funcionaron += 1
+        except Exception as e:
+            detalle = str(e)[:150] if isinstance(e, RuntimeError) else ""
+            print(f"[{nombre}] FALLÓ: {type(e).__name__} {detalle}".strip())
+    if funcionaron == 0:
+        raise SystemExit("Ningún método de traducción funciona desde este servidor")
+    print(f"\n{funcionaron} de {len(METODOS_TRADUCCION)} métodos funcionan")
+
+
+# ---------- Textos del mensaje ----------
 
 def extraer_textos(msg):
     """Devuelve (texto_plano, texto_html). El plano se traduce, el html se envía."""
@@ -170,10 +290,13 @@ def extraer_textos(msg):
 def construir_texto_final(texto_plano, texto_html):
     if not texto_plano.strip():
         return texto_html
-    traduccion = traducir(texto_plano)
-    if traduccion:
+
+    traduccion, estado = traducir(texto_plano)
+    if estado == "ok":
         traduccion = html.escape(recortar(traduccion, MAX_TEXTO), quote=False)
         return f"{texto_html}\n\n🈳 <b>Traducción:</b>\n{traduccion}"
+    if estado == "fallo" and AVISAR_FALLO_TRADUCCION:
+        return f"{texto_html}\n\n⚠️ <i>Traducción no disponible</i>"
     return texto_html
 
 
@@ -359,4 +482,7 @@ def procesar():
 
 
 if __name__ == "__main__":
-    procesar()
+    if os.environ.get("TEST_TRADUCCION") == "true":
+        probar_traduccion()
+    else:
+        procesar()
