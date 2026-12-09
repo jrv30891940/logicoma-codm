@@ -1,15 +1,18 @@
-/* Tema oscuro estilo CODM: fondo casi negro, acentos naranja/amarillo */
+/* Tema Logicoma: negro, amarillo hexágono y azul del robot */
 :root {
-  --fondo: #0b0b0d;
-  --tarjeta: #15161a;
-  --borde: #2a2c33;
-  --texto: #e8e8ea;
-  --suave: #9a9ca5;
-  --acento: #ff8a00;
-  --acento2: #ffc400;
+  --fondo: #0c0c0e;
+  --tarjeta: #141519;
+  --borde: #2a2d36;
+  --texto: #f2f3f5;
+  --suave: #9ea3ae;
+  --amarillo: #ffc61a;
+  --azul: #2f57f0;
+  --azul-claro: #7aa2ff;
 }
 
 * { box-sizing: border-box; }
+
+::selection { background: var(--azul); color: #fff; }
 
 body {
   margin: 0;
@@ -20,25 +23,47 @@ body {
   line-height: 1.4;
 }
 
+/* ---------- Cabecera ---------- */
 .cabecera {
   text-align: center;
-  padding: 28px 16px 18px;
-  border-bottom: 3px solid var(--acento);
-  background: linear-gradient(180deg, #1a1208 0%, var(--fondo) 100%);
+  padding: 18px 16px 0;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(47, 87, 240, 0.28), transparent 65%),
+    var(--fondo);
+}
+.logo {
+  display: block;
+  width: 170px;
+  height: auto;
+  margin: 0 auto;
+  /* hace que el negro del logo se funda con el fondo */
+  mix-blend-mode: lighten;
 }
 .cabecera h1 {
-  margin: 0;
-  font-size: 2.2rem;
-  letter-spacing: 3px;
+  margin: 4px 0 0;
+  font-size: 2rem;
+  letter-spacing: 4px;
   text-transform: uppercase;
   font-weight: 700;
 }
-.cabecera h1 span { color: var(--acento); }
-.sub { margin: 4px 0 0; color: var(--suave); letter-spacing: 1px; }
+.cabecera h1 span { color: var(--amarillo); }
+.sub { margin: 2px 0 0; color: var(--suave); letter-spacing: 1px; }
+
+/* Franja de peligro, como las rayas del hexágono */
+.franja {
+  height: 10px;
+  margin: 16px -16px 0;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--amarillo) 0 10px,
+    #111 10px 20px
+  );
+  border-bottom: 2px solid var(--azul);
+}
 
 .contenedor { max-width: 760px; margin: 0 auto; padding: 16px; }
 
-/* Buscador y filtros */
+/* ---------- Buscador y filtros ---------- */
 .controles { margin-bottom: 16px; }
 #buscador {
   width: 100%;
@@ -46,44 +71,47 @@ body {
   background: var(--tarjeta);
   color: var(--texto);
   border: 2px solid var(--borde);
+  border-radius: 0;
   font: inherit;
   outline: none;
 }
-#buscador:focus { border-color: var(--acento); }
+#buscador:focus { border-color: var(--amarillo); }
 
 .filtros { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
 .filtro {
   background: var(--tarjeta);
   color: var(--suave);
-  border: 2px solid var(--borde);
-  padding: 6px 14px;
+  border: none;
+  padding: 8px 16px;
   font: inherit;
-  font-weight: 600;
+  font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 1px;
   cursor: pointer;
+  /* esquinas cortadas */
+  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
 }
 .filtro.activo {
-  background: var(--acento);
-  border-color: var(--acento);
+  background: var(--amarillo);
   color: #111;
 }
 
 .estado { text-align: center; color: var(--suave); padding: 30px 10px; }
 
-/* Tarjetas con esquina cortada */
+/* ---------- Tarjetas ---------- */
 .tarjeta {
   background: var(--tarjeta);
-  border: 2px solid var(--borde);
-  border-left: 5px solid var(--acento);
+  border: 1px solid var(--borde);
+  border-left: 5px solid var(--amarillo);
   padding: 14px;
   margin-bottom: 16px;
-  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%);
+  /* esquinas cortadas: arriba-izquierda y abajo-derecha, como el rótulo del logo */
+  clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
 }
 .fecha {
-  color: var(--acento2);
+  color: var(--azul-claro);
   font-size: 0.85rem;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 1px;
   text-transform: uppercase;
 }
@@ -92,14 +120,15 @@ body {
   font-size: 1.4rem;
   line-height: 1.15;
   text-transform: uppercase;
+  color: #fff;
 }
 
-.medio { margin: 10px 0; }
+.medio { margin: 10px 0; display: block; }
 .medio img, .medio video {
   width: 100%;
   display: block;
   background: #000;
-  border: 1px solid var(--borde);
+  border: 1px solid var(--azul);
   max-height: 70vh;
   object-fit: contain;
 }
@@ -113,7 +142,7 @@ body {
 }
 
 .texto { white-space: pre-wrap; word-break: break-word; margin: 10px 0; }
-.texto a, .enlace a { color: var(--acento2); }
+.texto a, .enlace a { color: var(--azul-claro); }
 
 details {
   margin-top: 10px;
@@ -122,8 +151,8 @@ details {
 }
 summary {
   cursor: pointer;
-  color: var(--acento);
-  font-weight: 600;
+  color: var(--amarillo);
+  font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 1px;
   font-size: 0.9rem;
@@ -131,19 +160,22 @@ summary {
 details .texto { color: var(--suave); }
 .titulo-original { color: var(--texto); font-weight: 700; margin-top: 8px; }
 
-.enlace { margin-top: 10px; font-weight: 600; }
+.enlace { margin-top: 10px; font-weight: 700; }
 
+/* ---------- Botón "Ver más" ---------- */
 .btn-mas {
   display: block;
   margin: 10px auto 30px;
-  padding: 12px 36px;
-  background: var(--acento);
-  color: #111;
+  padding: 12px 40px;
+  background: var(--azul);
+  color: #fff;
   border: none;
   font: inherit;
   font-weight: 700;
   letter-spacing: 2px;
   text-transform: uppercase;
   cursor: pointer;
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
 }
+
 .pie { text-align: center; color: var(--suave); font-size: 0.8rem; padding: 10px 16px 30px; }
