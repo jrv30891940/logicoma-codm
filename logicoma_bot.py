@@ -25,7 +25,10 @@ TIMEOUT_ARCHIVOS = 120       # segundos máximos para descargar/subir archivos
 LIMITE_CAPTION = 1024        # límite de Telegram para pie de foto
 MAX_TEXTO = 1500             # máximo de caracteres del original y de la traducción
 IDIOMA_ORIGEN = "auto"       # "auto" detecta solo; o pon "en" para forzar inglés
-AVISAR_FALLO_TRADUCCION = True  # si todo falla, añade un aviso en el mensaje
+AVISAR_FALLO_TRADUCCION = True   # si todo falla, añade un aviso en el mensaje
+LOG_TRADUCCION_OK = False        # True: muestra en el log cada traducción exitosa
+SUBIR_PRIMERO = True             # True: el bot descarga y sube (más fiable)
+                                 # False: intenta por enlace primero
 
 MAX_ARCHIVO = 50 * 1024 * 1024   # límite de Telegram para subir archivos (50 MB)
 LIMITE_FOTO = 9 * 1024 * 1024    # fotos más pesadas se reducen (Telegram admite 10 MB)
@@ -239,12 +242,15 @@ def traducir(texto):
 
         if (idioma and idioma.lower().startswith("es")) or \
                 resultado.strip().lower() == texto.strip().lower():
-            print(f"Traducción [{nombre}]: el texto ya estaba en español")
+            if LOG_TRADUCCION_OK:
+                print(f"Traducción [{nombre}]: el texto ya estaba en español")
             return None, "igual"
 
-        print(f"Traducción [{nombre}]: OK")
+        if LOG_TRADUCCION_OK:
+            print(f"Traducción [{nombre}]: OK")
         return resultado, "ok"
 
+    print("Traducción: fallaron todos los métodos")
     return None, "fallo"
 
 
@@ -474,7 +480,7 @@ def enviar_texto(texto):
 
 
 def enviar_por_url(caption, medios):
-    """Intento 1: Telegram descarga los archivos desde el enlace (rápido, pero con límites)."""
+    """Telegram descarga los archivos desde el enlace (rápido, pero con límites)."""
     if len(medios) == 1:
         tipo, url = medios[0]
         data = {"chat_id": CHAT_ID, tipo: url}
@@ -494,7 +500,7 @@ def enviar_por_url(caption, medios):
 
 
 def subir_medios(caption, medios):
-    """Intento 2: el bot descarga los archivos y los sube él mismo a Telegram."""
+    """El bot descarga los archivos y los sube él mismo a Telegram."""
     archivos = {}
     items = []
     for i, (tipo, url) in enumerate(medios):
@@ -526,13 +532,21 @@ def enviar_medios(texto, medios):
     cabe = len(texto) <= LIMITE_CAPTION
     caption = texto if cabe else ""
 
-    # Intento 1: por enlace
-    ok = enviar_por_url(caption, medios)
-
-    # Intento 2: descargar y subir
-    if not ok:
-        print("Envío por enlace falló, descargando y subiendo los archivos")
+    if SUBIR_PRIMERO:
+        # Intento 1: descargar y subir. Intento 2: por enlace (respaldo)
         ok = subir_medios(caption, medios)
+        if ok:
+            print("Subida directa: OK")
+        else:
+            print("Subida directa falló, probando por enlace")
+            ok = enviar_por_url(caption, medios)
+    else:
+        ok = enviar_por_url(caption, medios)
+        if not ok:
+            print("Envío por enlace falló, descargando y subiendo los archivos")
+            ok = subir_medios(caption, medios)
+            if ok:
+                print("Subida directa: OK")
 
     if ok:
         if texto and not cabe:
