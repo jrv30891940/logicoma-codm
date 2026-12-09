@@ -1,3 +1,4 @@
 requests
 deep-translator
 Pillow
+boto3>=1.36
