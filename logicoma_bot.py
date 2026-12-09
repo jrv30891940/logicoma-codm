@@ -1,9 +1,16 @@
+import io
 import os
 import re
+import json
 import html
 import time
 import requests
 from deep_translator import GoogleTranslator
+
+try:
+    from PIL import Image  # para reducir imágenes demasiado pesadas
+except ImportError:
+    Image = None
 
 DISCORD_BOT_TOKEN = os.environ.get("DISCORD_BOT_TOKEN")
 TELEGRAM_TOKEN = os.environ.get("TELEGRAM_TOKEN")
@@ -14,10 +21,15 @@ HISTORIAL_FILE = "mensajes_enviados.txt"
 MAX_HISTORIAL = 200          # cuántos IDs recordar
 MENSAJES_A_LEER = 50         # cuántos mensajes pedir a Discord
 TIMEOUT = 20                 # segundos máximos por petición
+TIMEOUT_ARCHIVOS = 120       # segundos máximos para descargar/subir archivos
 LIMITE_CAPTION = 1024        # límite de Telegram para pie de foto
 MAX_TEXTO = 1500             # máximo de caracteres del original y de la traducción
 IDIOMA_ORIGEN = "auto"       # "auto" detecta solo; o pon "en" para forzar inglés
 AVISAR_FALLO_TRADUCCION = True  # si todo falla, añade un aviso en el mensaje
+
+MAX_ARCHIVO = 50 * 1024 * 1024   # límite de Telegram para subir archivos (50 MB)
+LIMITE_FOTO = 9 * 1024 * 1024    # fotos más pesadas se reducen (Telegram admite 10 MB)
+LADO_MAX_FOTO = 2560             # al reducir, el lado mayor queda en este tamaño
 
 EXTENSIONES_VIDEO = (".mp4", ".mov", ".webm", ".mkv", ".avi")
 EXTENSIONES_IMAGEN = (".png", ".jpg", ".jpeg", ".webp")
@@ -300,7 +312,7 @@ def construir_texto_final(texto_plano, texto_html):
     return texto_html
 
 
-# ---------- Medios ----------
+# ---------- Medios: detectar ----------
 
 def extraer_medios(msg):
     medios = []
@@ -335,6 +347,66 @@ def extraer_medios(msg):
     return medios
 
 
+# ---------- Medios: descargar y preparar ----------
+
+def descargar(url):
+    """Descarga un archivo a memoria. Devuelve bytes o None si falla."""
+    try:
+        with requests.get(url, headers=HEADERS_WEB, timeout=TIMEOUT_ARCHIVOS, stream=True) as r:
+            if r.status_code != 200:
+                print(f"Descarga falló: HTTP {r.status_code}")
+                return None
+            if int(r.headers.get("Content-Length") or 0) > MAX_ARCHIVO:
+                print("Descarga omitida: archivo mayor de 50 MB")
+                return None
+            datos = bytearray()
+            for trozo in r.iter_content(65536):
+                datos.extend(trozo)
+                if len(datos) > MAX_ARCHIVO:
+                    print("Descarga cortada: archivo mayor de 50 MB")
+                    return None
+            return bytes(datos)
+    except requests.RequestException as e:
+        print(f"Descarga falló: {type(e).__name__}")
+        return None
+
+
+def preparar_foto(datos):
+    """Deja la imagen apta para Telegram. Devuelve (nombre, bytes) o None."""
+    if Image is None:
+        return ("foto.jpg", datos) if len(datos) <= LIMITE_FOTO else None
+    try:
+        img = Image.open(io.BytesIO(datos))
+        formato = (img.format or "").upper()
+        ancho, alto = img.size
+
+        # Si ya cumple los límites de Telegram, se sube tal cual
+        if formato in ("JPEG", "PNG", "WEBP") and len(datos) <= LIMITE_FOTO and ancho + alto <= 9000:
+            return (f"foto.{formato.lower()}", datos)
+
+        # Si no, se reduce y se convierte a JPG
+        img.thumbnail((LADO_MAX_FOTO, LADO_MAX_FOTO))
+        if img.mode != "RGB":
+            img = img.convert("RGB")
+        salida = io.BytesIO()
+        img.save(salida, "JPEG", quality=88, optimize=True)
+        print(f"Imagen reducida: {len(datos) // 1024} KB -> {len(salida.getvalue()) // 1024} KB")
+        return ("foto.jpg", salida.getvalue())
+    except Exception as e:
+        print(f"No se pudo procesar la imagen: {type(e).__name__}")
+        return None
+
+
+def preparar_archivo(tipo, url, indice):
+    """Descarga y prepara un medio. Devuelve (nombre, bytes) o None."""
+    datos = descargar(url)
+    if datos is None:
+        return None
+    if tipo == "photo":
+        return preparar_foto(datos)
+    return (f"video{indice}.mp4", datos)
+
+
 # ---------- Telegram ----------
 
 def _sin_formato(data):
@@ -355,12 +427,21 @@ def _sin_formato(data):
     return nuevo
 
 
-def telegram(metodo, data):
-    """Llama a la API de Telegram. Devuelve True si salió bien."""
+def telegram(metodo, data, archivos=None):
+    """
+    Llama a la API de Telegram. Devuelve True si salió bien.
+    Si se pasan 'archivos', se suben directamente (en vez de usar enlaces).
+    """
     url = f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/{metodo}"
     for _ in range(4):
         try:
-            resp = requests.post(url, json=data, timeout=TIMEOUT)
+            if archivos:
+                envio = dict(data)
+                if isinstance(envio.get("media"), list):
+                    envio["media"] = json.dumps(envio["media"])
+                resp = requests.post(url, data=envio, files=archivos, timeout=TIMEOUT_ARCHIVOS)
+            else:
+                resp = requests.post(url, json=data, timeout=TIMEOUT)
         except requests.RequestException as e:
             # OJO: no imprimir 'e', trae la URL con el token
             print(f"Error de red en {metodo}: {type(e).__name__}")
@@ -392,36 +473,87 @@ def enviar_texto(texto):
     })
 
 
-def enviar_medios(texto, medios):
-    cabe = len(texto) <= LIMITE_CAPTION
-    caption = texto if cabe else ""
-
+def enviar_por_url(caption, medios):
+    """Intento 1: Telegram descarga los archivos desde el enlace (rápido, pero con límites)."""
     if len(medios) == 1:
         tipo, url = medios[0]
         data = {"chat_id": CHAT_ID, tipo: url}
         if caption:
             data["caption"] = caption
             data["parse_mode"] = "HTML"
-        ok = telegram("sendVideo" if tipo == "video" else "sendPhoto", data)
-    else:
-        payload = []
-        for i, (tipo, url) in enumerate(medios[:10]):
-            item = {"type": tipo, "media": url}
-            if i == 0 and caption:
-                item["caption"] = caption
-                item["parse_mode"] = "HTML"
-            payload.append(item)
-        ok = telegram("sendMediaGroup", {"chat_id": CHAT_ID, "media": payload})
+        return telegram("sendVideo" if tipo == "video" else "sendPhoto", data)
 
+    payload = []
+    for i, (tipo, url) in enumerate(medios):
+        item = {"type": tipo, "media": url}
+        if i == 0 and caption:
+            item["caption"] = caption
+            item["parse_mode"] = "HTML"
+        payload.append(item)
+    return telegram("sendMediaGroup", {"chat_id": CHAT_ID, "media": payload})
+
+
+def subir_medios(caption, medios):
+    """Intento 2: el bot descarga los archivos y los sube él mismo a Telegram."""
+    archivos = {}
+    items = []
+    for i, (tipo, url) in enumerate(medios):
+        listo = preparar_archivo(tipo, url, i)
+        if listo is None:
+            return False
+        clave = f"f{i}"
+        archivos[clave] = listo
+        item = {"type": tipo, "media": f"attach://{clave}"}
+        if i == 0 and caption:
+            item["caption"] = caption
+            item["parse_mode"] = "HTML"
+        items.append(item)
+
+    if len(items) == 1:
+        tipo = items[0]["type"]
+        data = {"chat_id": CHAT_ID}
+        if caption:
+            data["caption"] = caption
+            data["parse_mode"] = "HTML"
+        return telegram("sendVideo" if tipo == "video" else "sendPhoto",
+                        data, {tipo: archivos["f0"]})
+
+    return telegram("sendMediaGroup", {"chat_id": CHAT_ID, "media": items}, archivos)
+
+
+def enviar_medios(texto, medios):
+    medios = medios[:10]
+    cabe = len(texto) <= LIMITE_CAPTION
+    caption = texto if cabe else ""
+
+    # Intento 1: por enlace
+    ok = enviar_por_url(caption, medios)
+
+    # Intento 2: descargar y subir
     if not ok:
-        # Plan B: texto + enlaces de los medios
-        enlaces = "\n".join(html.escape(url, quote=False) for _, url in medios)
-        return enviar_texto(f"{texto}\n\n{enlaces}".strip())
+        print("Envío por enlace falló, descargando y subiendo los archivos")
+        ok = subir_medios(caption, medios)
 
-    if texto and not cabe:
-        if not enviar_texto(texto):
-            print("Aviso: el media se envió pero el texto largo falló")
-    return True
+    if ok:
+        if texto and not cabe:
+            if not enviar_texto(texto):
+                print("Aviso: el media se envió pero el texto largo falló")
+        return True
+
+    # Intento 3 (varios archivos): uno por uno, para que uno malo no arrastre a los demás
+    if len(medios) > 1:
+        print("Probando archivo por archivo")
+        texto_enviado = bool(texto) and enviar_texto(texto)
+        fallidos = [m for m in medios if not subir_medios("", [m])]
+        enlaces_enviados = True
+        if fallidos:
+            enlaces = "\n".join(html.escape(url, quote=False) for _, url in fallidos)
+            enlaces_enviados = enviar_texto(f"⚠️ No se pudieron adjuntar:\n{enlaces}")
+        return texto_enviado or len(fallidos) < len(medios) or enlaces_enviados
+
+    # Último recurso (un solo archivo): texto + enlace
+    enlaces = "\n".join(html.escape(url, quote=False) for _, url in medios)
+    return enviar_texto(f"{texto}\n\n{enlaces}".strip())
 
 
 # ---------- Discord ----------
