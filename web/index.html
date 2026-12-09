@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0b0d">
+  <title>Logicoma CODM · Noticias</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="cabecera">
+    <h1 id="nombre">LOGICOMA <span>CODM</span></h1>
+    <p class="sub">Noticias y novedades traducidas al español</p>
+  </header>
+
+  <main class="contenedor">
+    <div class="controles">
+      <input id="buscador" type="search" placeholder="Buscar noticias..." autocomplete="off">
+      <div class="filtros">
+        <button class="filtro activo" data-filtro="todas">Todas</button>
+        <button class="filtro" data-filtro="foto">Con imagen</button>
+        <button class="filtro" data-filtro="video">Con video</button>
+      </div>
+    </div>
+
+    <div id="estado" class="estado">Cargando noticias...</div>
+    <section id="lista"></section>
+    <button id="mas" class="btn-mas" hidden>Ver más</button>
+  </main>
+
+  <footer class="pie">
+    <p id="actualizado"></p>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
