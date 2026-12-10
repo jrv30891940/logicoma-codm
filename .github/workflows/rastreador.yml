@@ -1,8 +1,6 @@
 name: Logicoma CODM Tracker
 
 on:
-  schedule:
-    - cron: "17 * * * *"
   workflow_dispatch:
     inputs:
       probar_traduccion:
@@ -24,6 +22,17 @@ jobs:
     steps:
       - name: Descargar el repo
         uses: actions/checkout@v4
+
+      - name: Información de la ejecución
+        run: |
+          echo "Lanzado por: ${{ github.event_name }}"
+          echo "Hora UTC: $(date -u '+%Y-%m-%d %H:%M:%S')"
+          echo "Rama: ${{ github.ref_name }}"
+          if [ -f mensajes_enviados.txt ]; then
+            echo "Historial: $(wc -l < mensajes_enviados.txt) líneas, último ID: $(tail -n 1 mensajes_enviados.txt)"
+          else
+            echo "Historial: no existe todavía"
+          fi
 
       - name: Instalar Python
         uses: actions/setup-python@v5
@@ -56,5 +65,6 @@ jobs:
             echo "Sin cambios en el historial"
           else
             git commit -m "Actualizar historial"
+            git pull --rebase origin ${{ github.ref_name }} || true
             git push
           fi
