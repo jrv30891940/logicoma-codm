@@ -12,6 +12,9 @@
 
 * { box-sizing: border-box; }
 
+/* Que el atributo "hidden" siempre oculte, aunque el elemento tenga display propio */
+[hidden] { display: none !important; }
+
 ::selection { background: var(--azul); color: #fff; }
 
 body {
@@ -22,6 +25,9 @@ body {
   font-size: 18px;
   line-height: 1.4;
 }
+
+/* Bloquea el scroll de la página mientras el visor está abierto */
+body.sin-scroll { overflow: hidden; }
 
 /* ---------- Cabecera ---------- */
 .cabecera {
@@ -115,6 +121,21 @@ body {
   letter-spacing: 1px;
   text-transform: uppercase;
 }
+
+/* Etiqueta NUEVO */
+.nuevo {
+  display: inline-block;
+  margin-left: 10px;
+  padding: 1px 8px;
+  background: var(--amarillo);
+  color: #111;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  vertical-align: 1px;
+  clip-path: polygon(5px 0, 100% 0, 100% calc(100% - 5px), calc(100% - 5px) 100%, 0 100%, 0 5px);
+}
+
 .tarjeta h2 {
   margin: 4px 0 10px;
   font-size: 1.4rem;
@@ -132,6 +153,7 @@ body {
   max-height: 70vh;
   object-fit: contain;
 }
+.medio img { cursor: zoom-in; }
 .aviso-video { color: var(--suave); font-size: 0.8rem; margin-top: 3px; }
 .medio-expirado {
   margin: 10px 0;
@@ -142,7 +164,7 @@ body {
 }
 
 .texto { white-space: pre-wrap; word-break: break-word; margin: 10px 0; }
-.texto a, .enlace a { color: var(--azul-claro); }
+.texto a, .enlace { color: var(--azul-claro); }
 
 details {
   margin-top: 10px;
@@ -160,7 +182,30 @@ summary {
 details .texto { color: var(--suave); }
 .titulo-original { color: var(--texto); font-weight: 700; margin-top: 8px; }
 
-.enlace { margin-top: 10px; font-weight: 700; }
+/* Fila de acciones: enlace a la izquierda, compartir a la derecha */
+.acciones {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 12px;
+  font-weight: 700;
+}
+
+.btn-compartir {
+  margin-left: auto;
+  padding: 6px 16px;
+  background: transparent;
+  color: var(--amarillo);
+  border: 2px solid var(--amarillo);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.btn-compartir:active { background: var(--amarillo); color: #111; }
 
 /* ---------- Botón "Ver más" ---------- */
 .btn-mas {
@@ -179,3 +224,37 @@ details .texto { color: var(--suave); }
 }
 
 .pie { text-align: center; color: var(--suave); font-size: 0.8rem; padding: 10px 16px 30px; }
+
+/* ---------- Visor de imágenes ---------- */
+.visor {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  background: rgba(0, 0, 0, 0.95);
+  cursor: zoom-out;
+}
+.visor img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border: 1px solid var(--azul);
+}
+.visor-cerrar {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 46px;
+  height: 46px;
+  background: var(--amarillo);
+  color: #111;
+  border: none;
+  font: inherit;
+  font-size: 1.4rem;
+  font-weight: 700;
+  cursor: pointer;
+  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+  }
