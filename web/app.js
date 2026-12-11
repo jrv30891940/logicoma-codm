@@ -1,5 +1,8 @@
 // Lógica de la web: descarga noticias.json de R2 y dibuja las tarjetas.
 
+// Una noticia se marca como NUEVO si tiene menos de estas horas
+const HORAS_NUEVO = 6;
+
 const estado = {
   todas: [],
   filtro: "todas",
@@ -31,6 +34,14 @@ function formatearFecha(iso) {
   });
 }
 
+// ¿Es una noticia reciente?
+function esNueva(iso) {
+  const d = new Date(iso);
+  if (isNaN(d)) return false;
+  const horas = (Date.now() - d.getTime()) / 3600000;
+  return horas < HORAS_NUEVO;
+}
+
 // Escribe texto y convierte los enlaces http(s) en enlaces pulsables
 function textoConEnlaces(contenedor, texto) {
   const partes = texto.split(/(https?:\/\/[^\s<>"]+)/g);
@@ -53,16 +64,115 @@ function crearTexto(texto) {
   return p;
 }
 
+/* ---------- Visor de imágenes ---------- */
+
+let visor = null;
+
+function crearVisor() {
+  const fondo = crear("div", "visor");
+  fondo.hidden = true;
+
+  const img = document.createElement("img");
+  img.alt = "Imagen ampliada";
+
+  const cerrar = crear("button", "visor-cerrar", "✕");
+  cerrar.type = "button";
+  cerrar.setAttribute("aria-label", "Cerrar");
+
+  fondo.appendChild(img);
+  fondo.appendChild(cerrar);
+  // Tocar en cualquier sitio cierra el visor
+  fondo.addEventListener("click", pedirCerrarVisor);
+  document.body.appendChild(fondo);
+
+  return { fondo, img };
+}
+
+function abrirVisor(url) {
+  if (!visor) visor = crearVisor();
+  visor.img.src = url;
+  visor.fondo.hidden = false;
+  document.body.classList.add("sin-scroll");
+  // Así el botón "atrás" del móvil cierra el visor y no la página
+  history.pushState({ visor: true }, "");
+}
+
+function ocultarVisor() {
+  if (!visor) return;
+  visor.fondo.hidden = true;
+  visor.img.removeAttribute("src");
+  document.body.classList.remove("sin-scroll");
+}
+
+function pedirCerrarVisor() {
+  if (history.state && history.state.visor) {
+    history.back(); // dispara "popstate", que oculta el visor
+  } else {
+    ocultarVisor();
+  }
+}
+
+window.addEventListener("popstate", () => {
+  if (visor && !visor.fondo.hidden) ocultarVisor();
+});
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && visor && !visor.fondo.hidden) pedirCerrarVisor();
+});
+
+/* ---------- Compartir ---------- */
+
+function urlWeb() {
+  return location.origin + location.pathname;
+}
+
+async function compartir(n, boton) {
+  let titulo = n.titulo_es || n.titulo || "";
+  if (!titulo) {
+    const t = (n.texto_es || n.texto || "").trim();
+    titulo = t.length > 80 ? t.slice(0, 80) + "…" : t;
+  }
+  const url = urlWeb();
+
+  // Menú de compartir del móvil
+  if (navigator.share) {
+    try {
+      await navigator.share({ title: titulo || "Logicoma CODM", text: titulo, url: url });
+    } catch (e) {
+      // El usuario cerró el menú: no pasa nada
+    }
+    return;
+  }
+
+  // Si no existe, copiamos al portapapeles
+  const texto = (titulo ? titulo + "\n" : "") + url;
+  const original = boton.textContent;
+  try {
+    await navigator.clipboard.writeText(texto);
+    boton.textContent = "¡Copiado!";
+  } catch (e) {
+    boton.textContent = "No se pudo copiar";
+  }
+  setTimeout(() => { boton.textContent = original; }, 1800);
+}
+
+/* ---------- Medios ---------- */
+
 function crearMedio(m) {
   if (m.tipo === "photo" && m.archivo) {
     const a = crear("a", "medio");
-    a.href = urlMedia(m.archivo);
+    const url = urlMedia(m.archivo);
+    a.href = url; // por si el visor no funciona, se abre en otra pestaña
     a.target = "_blank";
     a.rel = "noopener";
+    a.addEventListener("click", (e) => {
+      e.preventDefault();
+      abrirVisor(url);
+    });
     const img = document.createElement("img");
     img.loading = "lazy";
     img.alt = "Imagen de la noticia";
-    img.src = urlMedia(m.archivo);
+    img.src = url;
     a.appendChild(img);
     return a;
   }
@@ -92,10 +202,16 @@ function crearMedio(m) {
   return null;
 }
 
+/* ---------- Tarjetas ---------- */
+
 function crearTarjeta(n) {
   const art = crear("article", "tarjeta");
 
-  art.appendChild(crear("div", "fecha", formatearFecha(n.fecha)));
+  // Fecha + etiqueta NUEVO
+  const fila = crear("div", "fecha");
+  fila.appendChild(document.createTextNode(formatearFecha(n.fecha)));
+  if (esNueva(n.fecha)) fila.appendChild(crear("span", "nuevo", "NUEVO"));
+  art.appendChild(fila);
 
   const titulo = n.titulo_es || n.titulo;
   if (titulo) art.appendChild(crear("h2", "", titulo));
@@ -118,15 +234,20 @@ function crearTarjeta(n) {
     art.appendChild(det);
   }
 
+  // Fila de acciones: enlace (si hay) + compartir
+  const acciones = crear("div", "acciones");
   if (n.enlace) {
-    const div = crear("div", "enlace");
-    const a = crear("a", "", "🔗 Ver enlace");
+    const a = crear("a", "enlace", "🔗 Ver enlace");
     a.href = n.enlace;
     a.target = "_blank";
     a.rel = "noopener noreferrer";
-    div.appendChild(a);
-    art.appendChild(div);
+    acciones.appendChild(a);
   }
+  const btn = crear("button", "btn-compartir", "Compartir");
+  btn.type = "button";
+  btn.addEventListener("click", () => compartir(n, btn));
+  acciones.appendChild(btn);
+  art.appendChild(acciones);
 
   return art;
 }
