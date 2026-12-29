@@ -6,6 +6,7 @@ const HORAS_NUEVO = 6;
 const estado = {
   todas: [],
   filtro: "todas",
+  fuente: "todas",
   busqueda: "",
   visibles: CONFIG.POR_PAGINA,
   diasVideo: 15,
@@ -187,16 +188,42 @@ function crearMedio(m) {
       );
     }
     const cont = crear("div", "medio");
+    const videoUrl = urlMedia(m.archivo);
     const v = document.createElement("video");
     v.controls = true;
     v.preload = "metadata";
     v.playsInline = true;
-    v.src = urlMedia(m.archivo);
+    v.src = videoUrl;
     cont.appendChild(v);
+
+    const barra = crear("div", "video-barra");
     if (m.expira) {
-      const f = new Date(m.expira).toLocaleDateString("es-ES", { day: "2-digit", month: "short" });
-      cont.appendChild(crear("div", "aviso-video", "Disponible hasta el " + f));
+      const infoExp = etiquetaExpiraVideo(m.expira);
+      const badge = crear("span", "badge-expira" + (infoExp.urgente ? " urgente" : ""), infoExp.texto);
+      barra.appendChild(badge);
     }
+
+    const acc = crear("div", "video-acciones");
+    const btnDesc = crear("a", "btn-video-accion", "⬇ Descargar");
+    btnDesc.href = videoUrl;
+    btnDesc.target = "_blank";
+    btnDesc.rel = "noopener";
+    btnDesc.setAttribute("download", m.archivo);
+
+    const btnFull = crear("button", "btn-video-accion", "⛶ Pantalla completa");
+    btnFull.type = "button";
+    btnFull.addEventListener("click", () => {
+      if (v.requestFullscreen) {
+        v.requestFullscreen();
+      } else if (v.webkitEnterFullscreen) {
+        v.webkitEnterFullscreen();
+      }
+    });
+
+    acc.appendChild(btnDesc);
+    acc.appendChild(btnFull);
+    barra.appendChild(acc);
+    cont.appendChild(barra);
     return cont;
   }
   return null;
@@ -207,10 +234,12 @@ function crearMedio(m) {
 function crearTarjeta(n) {
   const art = crear("article", "tarjeta");
 
-  // Fecha + etiqueta NUEVO
+  // Fecha + etiqueta NUEVO + fuente
   const fila = crear("div", "fecha");
   fila.appendChild(document.createTextNode(formatearFecha(n.fecha)));
   if (esNueva(n.fecha)) fila.appendChild(crear("span", "nuevo", "NUEVO"));
+  const fuente = detectarFuente(n);
+  if (fuente) fila.appendChild(crear("span", "badge-fuente", fuente.nombre));
   art.appendChild(fila);
 
   const titulo = n.titulo_es || n.titulo;
@@ -258,6 +287,10 @@ function filtradas() {
     const medios = n.medios || [];
     if (estado.filtro === "video" && !medios.some((m) => m.tipo === "video")) return false;
     if (estado.filtro === "foto" && !medios.some((m) => m.tipo === "photo")) return false;
+    if (estado.fuente !== "todas") {
+      const f = detectarFuente(n);
+      if (!f || f.id !== estado.fuente) return false;
+    }
     if (q) {
       const t = [n.titulo, n.titulo_es, n.texto, n.texto_es].join(" ").toLowerCase();
       if (!t.includes(q)) return false;
@@ -322,9 +355,166 @@ document.querySelectorAll(".filtro").forEach((b) => {
   });
 });
 
+document.querySelectorAll(".chip-fuente").forEach((b) => {
+  b.addEventListener("click", () => {
+    document.querySelectorAll(".chip-fuente").forEach((x) => x.classList.remove("activo"));
+    b.classList.add("activo");
+    estado.fuente = b.dataset.fuente;
+    estado.visibles = CONFIG.POR_PAGINA;
+    dibujar();
+  });
+});
+
 $("mas").addEventListener("click", () => {
   estado.visibles += CONFIG.POR_PAGINA;
   dibujar();
 });
 
+/* ---------- Funciones del punto 1 ---------- */
+
+function detectarFuente(n) {
+  const texto = [n.enlace, n.titulo, n.titulo_es, n.texto, n.texto_es]
+    .filter(Boolean)
+    .join(" ")
+    .toLowerCase();
+
+  if (texto.includes("youtube.com") || texto.includes("youtu.be") || texto.includes("youtube")) {
+    return { id: "youtube", nombre: "YouTube" };
+  }
+  if (texto.includes("bilibili.com") || texto.includes("b23.tv") || texto.includes("bilibili")) {
+    return { id: "bilibili", nombre: "Bilibili" };
+  }
+  if (texto.includes("x.com/") || texto.includes("twitter.com") || texto.includes("twttr") || texto.includes("vía x")) {
+    return { id: "x", nombre: "X" };
+  }
+  if (
+    texto.includes("callofduty.com") ||
+    texto.includes("activision.com") ||
+    texto.includes("codm oficial") ||
+    texto.includes("official") ||
+    texto.includes("oficial")
+  ) {
+    return { id: "oficial", nombre: "Oficial" };
+  }
+  return null;
+}
+
+function etiquetaExpiraVideo(expiraIso) {
+  const exp = new Date(expiraIso);
+  if (isNaN(exp)) return { texto: "Disponible temporalmente", urgente: false };
+  const msRestantes = exp.getTime() - Date.now();
+  const dias = Math.ceil(msRestantes / 86400000);
+  if (dias <= 0) {
+    return { texto: "⚠ Expira hoy", urgente: true };
+  }
+  if (dias === 1) {
+    return { texto: "⚠ Expira en 1 día", urgente: true };
+  }
+  const fechaCorta = exp.toLocaleDateString("es-ES", { day: "2-digit", month: "short" });
+  return {
+    texto: (dias <= 3 ? "⚠ " : "⏱ ") + "Expira en " + dias + " días (" + fechaCorta + ")",
+    urgente: dias <= 3,
+  };
+}
+
+function iniciarTemporada() {
+  const cfg = CONFIG.TEMPORADA;
+  const banner = $("banner-temporada");
+  if (!cfg || !cfg.activa || !cfg.fechaFin || !banner) return;
+
+  const fin = new Date(cfg.fechaFin).getTime();
+  if (isNaN(fin)) return;
+
+  $("temporada-etiqueta").textContent = cfg.etiqueta || "Próximo evento";
+  $("temporada-titulo").textContent = cfg.titulo || "";
+  $("temporada-nota").textContent = cfg.nota || "";
+  banner.hidden = false;
+
+  const pad = (v) => String(Math.max(0, v)).padStart(2, "0");
+
+  function actualizar() {
+    const diff = fin - Date.now();
+    if (diff <= 0) {
+      $("cd-dias").textContent = "00";
+      $("cd-horas").textContent = "00";
+      $("cd-min").textContent = "00";
+      $("cd-seg").textContent = "00";
+      $("temporada-etiqueta").textContent = "¡Ya disponible!";
+      return;
+    }
+    const dias = Math.floor(diff / 86400000);
+    const horas = Math.floor((diff % 86400000) / 3600000);
+    const min = Math.floor((diff % 3600000) / 60000);
+    const seg = Math.floor((diff % 60000) / 1000);
+    $("cd-dias").textContent = pad(dias);
+    $("cd-horas").textContent = pad(horas);
+    $("cd-min").textContent = pad(min);
+    $("cd-seg").textContent = pad(seg);
+  }
+
+  actualizar();
+  setInterval(actualizar, 1000);
+}
+
+function renderCodigos() {
+  const cont = $("lista-codigos");
+  const linkPortal = $("btn-portal-canje");
+  if (!cont) return;
+  if (linkPortal && CONFIG.URL_CANJE) linkPortal.href = CONFIG.URL_CANJE;
+
+  const codigos = Array.isArray(CONFIG.CODIGOS_CANJE) ? CONFIG.CODIGOS_CANJE : [];
+  cont.textContent = "";
+
+  if (codigos.length === 0) {
+    cont.appendChild(
+      crear("p", "codigos-vacio", "No hay códigos activos por ahora. Agrégalos en config.js cuando salgan nuevos.")
+    );
+    return;
+  }
+
+  codigos.forEach((item) => {
+    const expirado =
+      item.activo === false || (item.expira && new Date(item.expira + "T23:59:59Z") < new Date());
+    const fila = crear("div", "codigo-item" + (expirado ? " expirado" : ""));
+
+    const datos = crear("div", "codigo-datos");
+    const linea = crear("div", "codigo-fila");
+    linea.appendChild(crear("span", "codigo-texto", item.codigo));
+    linea.appendChild(
+      crear("span", "estado-codigo " + (expirado ? "expirado" : "activo"), expirado ? "Expirado" : "Activo")
+    );
+    datos.appendChild(linea);
+
+    if (item.recompensa || item.expira) {
+      const detalle = [
+        item.recompensa || "",
+        item.expira ? "Hasta " + item.expira : "",
+      ].filter(Boolean).join(" • ");
+      datos.appendChild(crear("span", "codigo-recompensa", detalle));
+    }
+
+    const btn = crear("button", "btn-copiar-codigo", expirado ? "Expirado" : "Copiar");
+    btn.type = "button";
+    btn.disabled = expirado;
+    if (!expirado) {
+      btn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(item.codigo);
+          btn.textContent = "¡Copiado!";
+        } catch (e) {
+          btn.textContent = "Error";
+        }
+        setTimeout(() => { btn.textContent = "Copiar"; }, 1800);
+      });
+    }
+
+    fila.appendChild(datos);
+    fila.appendChild(btn);
+    cont.appendChild(fila);
+  });
+}
+
+iniciarTemporada();
+renderCodigos();
 cargar();
+
