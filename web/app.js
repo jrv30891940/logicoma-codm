@@ -372,7 +372,18 @@ $("mas").addEventListener("click", () => {
 
 /* ---------- Funciones del punto 1 ---------- */
 
+const NOMBRES_FUENTE = {
+  youtube: "YouTube",
+  bilibili: "Bilibili",
+  x: "X",
+  oficial: "Oficial",
+  discord: "Discord",
+};
+
 function detectarFuente(n) {
+  if (n.fuente && NOMBRES_FUENTE[n.fuente]) {
+    return { id: n.fuente, nombre: NOMBRES_FUENTE[n.fuente] };
+  }
   const texto = [n.enlace, n.titulo, n.titulo_es, n.texto, n.texto_es]
     .filter(Boolean)
     .join(" ")
@@ -396,7 +407,10 @@ function detectarFuente(n) {
   ) {
     return { id: "oficial", nombre: "Oficial" };
   }
-  return null;
+  if (texto.includes("discord.com") || texto.includes("discord.gg") || texto.includes("discord")) {
+    return { id: "discord", nombre: "Discord" };
+  }
+  return { id: "discord", nombre: "Discord" };
 }
 
 function etiquetaExpiraVideo(expiraIso) {
