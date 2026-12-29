@@ -814,6 +814,20 @@ def componer(lista):
     return titulo, "\n\n".join(trozos)
 
 
+def detectar_fuente(enlace, titulo, texto):
+    """Clasifica la fuente del mensaje para que la web pueda filtrarla."""
+    todo = f"{enlace} {titulo} {texto}".lower()
+    if any(k in todo for k in ("youtube.com", "youtu.be", "youtube")):
+        return "youtube"
+    if any(k in todo for k in ("bilibili.com", "b23.tv", "bilibili")):
+        return "bilibili"
+    if any(k in todo for k in ("x.com/", "twitter.com", "twttr", "vía x")):
+        return "x"
+    if any(k in todo for k in ("callofduty.com", "activision.com", "codm oficial", "official", "oficial")):
+        return "oficial"
+    return "discord"
+
+
 def crear_registro_web(msg, partes, trad, estado, medios):
     id_msg = str(msg["id"])
     titulo, texto = componer(partes)
@@ -845,6 +859,7 @@ def crear_registro_web(msg, partes, trad, estado, medios):
     return {
         "id": id_msg,
         "fecha": msg.get("timestamp", ""),
+        "fuente": detectar_fuente(enlace, f"{titulo} {titulo_es}", f"{texto} {texto_es}"),
         "titulo": titulo,
         "titulo_es": titulo_es,
         "texto": texto,
