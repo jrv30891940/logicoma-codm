@@ -1,0 +1,6773 @@
+{
+  "total_armas": 150,
+  "total_accesorios": 253,
+  "categorias": [
+    {
+      "nombre": "Fusil de asalto",
+      "armas": [
+        {
+          "nombre": "AK117",
+          "categoria": "Fusil de asalto",
+          "stats": {
+            "dano": 25,
+            "cadencia": 76,
+            "precision": 62,
+            "movilidad": 75,
+            "alcance": 47,
+            "control": 46
+          },
+          "accesorios": [
+            {
+              "nombre": "Silenciador táctico",
+              "ranura": "Boca de cañón",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": -2,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "Silenciado"
+              ],
+              "desventajas": [
+                "+5.0% Tiempo de apuntado con la mira"
+              ]
+            },
+            {
+              "nombre": "Silenciador ligero OWC",
+              "ranura": "Boca de cañón",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": 0,
+                "alcance": -7,
+                "control": 0
+              },
+              "ventajas": [
+                "Silenciado"
+              ],
+              "desventajas": [
+                "-20.0% Alcance de daño"
+              ]
+            },
+            {
+              "nombre": "Silenciador monolítico",
+              "ranura": "Boca de cañón",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": -3,
+                "movilidad": -5,
+                "alcance": 8,
+                "control": 0
+              },
+              "ventajas": [
+                "Silenciado",
+                "+25.0% Alcance de daño"
+              ],
+              "desventajas": [
+                "+7.0% Dispersión al apuntar",
+                "+12.0% Tiempo de apuntado con la mira"
+              ]
+            },
+            {
+              "nombre": "Compensador ligero OWC",
+              "ranura": "Boca de cañón",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": -2,
+                "alcance": 0,
+                "control": 6
+              },
+              "ventajas": [
+                "-11.1% Retroceso vertical",
+                "-7.0% Retroceso horizontal"
+              ],
+              "desventajas": [
+                "+5.0% Tiempo de apuntado con la mira",
+                "+8.0% Dispersión al apuntar"
+              ]
+            },
+            {
+              "nombre": "Supresor de fogonazo ligero de MIP",
+              "ranura": "Boca de cañón",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 2,
+                "movilidad": -2,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "Fogonazo oculto",
+                "-9.6% Dispersión al apuntar",
+                "-7.8% Dispersión sin apuntar"
+              ],
+              "desventajas": [
+                "+5.0% Tiempo de apuntado con la mira"
+              ]
+            },
+            {
+              "nombre": "Freno de boca ligero RTC",
+              "ranura": "Boca de cañón",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 1,
+                "movilidad": -2,
+                "alcance": 0,
+                "control": 4
+              },
+              "ventajas": [
+                "-10.5% Retroceso horizontal",
+                "-7.8% Retroceso vertical"
+              ],
+              "desventajas": [
+                "+5.0% Tiempo de apuntado con la mira",
+                "+8.0% Dispersión al apuntar"
+              ]
+            },
+            {
+              "nombre": "Freno de boca ligero MIP",
+              "ranura": "Boca de cañón",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 7,
+                "movilidad": -4,
+                "alcance": 0,
+                "control": -4
+              },
+              "ventajas": [
+                "-18.1% Retroceso horizontal",
+                "-6.4% Dispersión al apuntar"
+              ],
+              "desventajas": [
+                "+10.0% Tiempo de apuntado con la mira",
+                "+6.4% Retroceso vertical"
+              ]
+            },
+            {
+              "nombre": "Cañón ligero (corto) MIP",
+              "ranura": "Cañón",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": -2,
+                "movilidad": 4,
+                "alcance": 0,
+                "control": -6
+              },
+              "ventajas": [
+                "-10.0% Tiempo de apuntado con la mira",
+                "+2.0% Velocidad de movimiento",
+                "+2.0% Velocidad al moverte apuntando"
+              ],
+              "desventajas": [
+                "+5.0% Dispersión al apuntar",
+                "+10.7% Retroceso vertical"
+              ]
+            },
+            {
+              "nombre": "Cañón ligero y extendido de MIP",
+              "ranura": "Cañón",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 4,
+                "movilidad": -5,
+                "alcance": 6,
+                "control": 0
+              },
+              "ventajas": [
+                "-3.8% Dispersión al apuntar",
+                "+20.0% Alcance de daño",
+                "-6.0% Retroceso horizontal"
+              ],
+              "desventajas": [
+                "+11.0% Tiempo de apuntado con la mira"
+              ]
+            },
+            {
+              "nombre": "Tirador OWC",
+              "ranura": "Cañón",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 6,
+                "movilidad": -10,
+                "alcance": 11,
+                "control": 8
+              },
+              "ventajas": [
+                "+35.0% Alcance de daño",
+                "-10.8% Retroceso horizontal",
+                "-15.7% Retroceso vertical"
+              ],
+              "desventajas": [
+                "-15.0% Velocidad al moverte apuntando",
+                "+17.0% Tiempo de apuntado con la mira"
+              ]
+            },
+            {
+              "nombre": "Silenciador integrado YKM",
+              "ranura": "Cañón",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 3,
+                "movilidad": -2,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "Silenciado",
+                "-9.2% Dispersión al apuntar"
+              ],
+              "desventajas": [
+                "+5.0% Tiempo de apuntado con la mira"
+              ]
+            },
+            {
+              "nombre": "Mira de punto rojo clásica",
+              "ranura": "Mira",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": 0,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "Zoom"
+              ],
+              "desventajas": []
+            },
+            {
+              "nombre": "Mira de punto rojo 1",
+              "ranura": "Mira",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": 0,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "Zoom"
+              ],
+              "desventajas": []
+            },
+            {
+              "nombre": "Mira de punto rojo 2",
+              "ranura": "Mira",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": 0,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "Zoom"
+              ],
+              "desventajas": []
+            },
+            {
+              "nombre": "Mira de punto rojo 3",
+              "ranura": "Mira",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": 0,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "Zoom"
+              ],
+              "desventajas": []
+            },
+            {
+              "nombre": "Mira de punto rojo 4",
+              "ranura": "Mira",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": 0,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "Zoom"
+              ],
+              "desventajas": []
+            },
+            {
+              "nombre": "Mira de punto rojo 5",
+              "ranura": "Mira",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": 0,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "Zoom"
+              ],
+              "desventajas": []
+            },
+            {
+              "nombre": "Mira de punto rojo 6",
+              "ranura": "Mira",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": 0,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "Zoom"
+              ],
+              "desventajas": []
+            },
+            {
+              "nombre": "Mira holográfica clásica",
+              "ranura": "Mira",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": 0,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "Zoom"
+              ],
+              "desventajas": []
+            },
+            {
+              "nombre": "Mira holográfica 1",
+              "ranura": "Mira",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": 0,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "Zoom"
+              ],
+              "desventajas": []
+            },
+            {
+              "nombre": "Mira holográfica 2",
+              "ranura": "Mira",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": 0,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "Zoom"
+              ],
+              "desventajas": []
+            },
+            {
+              "nombre": "Mira holográfica 3",
+              "ranura": "Mira",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": 0,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "Zoom"
+              ],
+              "desventajas": []
+            },
+            {
+              "nombre": "Mira táctica",
+              "ranura": "Mira",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": -3,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "Zoom"
+              ],
+              "desventajas": [
+                "+7.0% Tiempo de apuntado con la mira"
+              ]
+            },
+            {
+              "nombre": "Mira táctica x3 1",
+              "ranura": "Mira",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": -4,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "Zoom"
+              ],
+              "desventajas": [
+                "+8.0% Tiempo de apuntado con la mira"
+              ]
+            },
+            {
+              "nombre": "Mira táctica x3 2",
+              "ranura": "Mira",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": -4,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "Zoom"
+              ],
+              "desventajas": [
+                "+8.0% Tiempo de apuntado con la mira"
+              ]
+            },
+            {
+              "nombre": "Mira táctica x3 3",
+              "ranura": "Mira",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": -4,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "Zoom"
+              ],
+              "desventajas": [
+                "+8.0% Tiempo de apuntado con la mira"
+              ]
+            },
+            {
+              "nombre": "Mira táctica x4",
+              "ranura": "Mira",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": -4,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "Zoom"
+              ],
+              "desventajas": [
+                "+10.0% Tiempo de apuntado con la mira"
+              ]
+            },
+            {
+              "nombre": "Mira táctica x4.4 OWC",
+              "ranura": "Mira",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": -4,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "Zoom"
+              ],
+              "desventajas": [
+                "+10.0% Tiempo de apuntado con la mira"
+              ]
+            },
+            {
+              "nombre": "Mira táctica x4.4 RTC",
+              "ranura": "Mira",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": -4,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "Zoom"
+              ],
+              "desventajas": [
+                "+10.0% Tiempo de apuntado con la mira"
+              ]
+            },
+            {
+              "nombre": "Sin culata",
+              "ranura": "Culata",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": -4,
+                "movilidad": 7,
+                "alcance": 0,
+                "control": -6
+              },
+              "ventajas": [
+                "-14.0% Tiempo de apuntado con la mira",
+                "+3.0% Velocidad de movimiento",
+                "+10.0% Velocidad al moverte apuntando"
+              ],
+              "desventajas": [
+                "+9.6% Dispersión al apuntar",
+                "+8.0% Estremecimiento por impacto",
+                "+10.8% Retroceso vertical"
+              ]
+            },
+            {
+              "nombre": "Culata ligera YKM",
+              "ranura": "Culata",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": -3,
+                "movilidad": 2,
+                "alcance": 0,
+                "control": -1
+              },
+              "ventajas": [
+                "+20.0% Velocidad al moverte apuntando"
+              ],
+              "desventajas": [
+                "+8.0% Dispersión al apuntar",
+                "+1.8% Retroceso horizontal",
+                "+1.8% Retroceso vertical"
+              ]
+            },
+            {
+              "nombre": "Culata de armazón OWC",
+              "ranura": "Culata",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": -4,
+                "movilidad": 5,
+                "alcance": 0,
+                "control": -1
+              },
+              "ventajas": [
+                "-8.0% Tiempo de apuntado con la mira"
+              ],
+              "desventajas": [
+                "+6.0% Estremecimiento por impacto",
+                "+1.8% Retroceso horizontal",
+                "+1.8% Retroceso vertical"
+              ]
+            },
+            {
+              "nombre": "Culata estable RTC",
+              "ranura": "Culata",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 5,
+                "movilidad": -4,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "-8.2% Dispersión al apuntar",
+                "-12.0% Estremecimiento por impacto",
+                "-3.2% Retroceso horizontal"
+              ],
+              "desventajas": [
+                "+7.0% Tiempo de apuntado con la mira",
+                "-10.0% Velocidad al moverte apuntando"
+              ]
+            },
+            {
+              "nombre": "Balas blindadas",
+              "ranura": "Ventaja",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": 0,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "Penetración de las balas"
+              ],
+              "desventajas": []
+            },
+            {
+              "nombre": "Prestidigitación",
+              "ranura": "Ventaja",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": 1,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "-15.0% Tiempo de recarga"
+              ],
+              "desventajas": []
+            },
+            {
+              "nombre": "Hiriente",
+              "ranura": "Ventaja",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": 0,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "Efecto de infligir heridas"
+              ],
+              "desventajas": []
+            },
+            {
+              "nombre": "Munición completa",
+              "ranura": "Ventaja",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": 0,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "Munición inicial máxima"
+              ],
+              "desventajas": []
+            },
+            {
+              "nombre": "Inhabilitar",
+              "ranura": "Ventaja",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": 0,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "Disparos en piernas afectan el movimiento enemigo, Disparos al cuerpo afectan el movimiento (AL, FP y FT)"
+              ],
+              "desventajas": []
+            },
+            {
+              "nombre": "Duro",
+              "ranura": "Ventaja",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": 0,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "Acelerar tras reaparecer"
+              ],
+              "desventajas": []
+            },
+            {
+              "nombre": "Tiro lejano",
+              "ranura": "Ventaja",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": 0,
+                "alcance": 3,
+                "control": 0
+              },
+              "ventajas": [
+                "+10.0% Alcance de daño"
+              ],
+              "desventajas": []
+            },
+            {
+              "nombre": "Maestro cuerpo a cuerpo",
+              "ranura": "Ventaja",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": 0,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "Recuperación de balas tras una baja a corta distancia"
+              ],
+              "desventajas": []
+            },
+            {
+              "nombre": "Láser de 1 mW RTC",
+              "ranura": "Láser",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 2,
+                "movilidad": 0,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "-18.0% Dispersión sin apuntar"
+              ],
+              "desventajas": []
+            },
+            {
+              "nombre": "Láser de 5mW de MIP",
+              "ranura": "Láser",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 2,
+                "movilidad": 4,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "-17.0% Dispersión sin apuntar",
+                "-25.0% Retardo para esprintar al disparar"
+              ],
+              "desventajas": [
+                "Miras láser visibles"
+              ]
+            },
+            {
+              "nombre": "Láser táctico OWC",
+              "ranura": "Láser",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 2,
+                "movilidad": 3,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "-8.0% Tiempo de apuntado con la mira",
+                "-9.2% Dispersión al apuntar"
+              ],
+              "desventajas": [
+                "Miras láser visibles"
+              ]
+            },
+            {
+              "nombre": "Empuñadura frontal de ataque",
+              "ranura": "Acople",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 3,
+                "movilidad": -3,
+                "alcance": 0,
+                "control": 4
+              },
+              "ventajas": [
+                "-7.6% Retroceso vertical",
+                "-4.4% Dispersión al apuntar"
+              ],
+              "desventajas": [
+                "-1.0% Velocidad de movimiento",
+                "-15.0% Velocidad al moverte apuntando"
+              ]
+            },
+            {
+              "nombre": "Empuñadura frontal de mercenario",
+              "ranura": "Acople",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 2,
+                "movilidad": -6,
+                "alcance": 0,
+                "control": 3
+              },
+              "ventajas": [
+                "-6.9% Retroceso vertical",
+                "-11.2% Dispersión sin apuntar"
+              ],
+              "desventajas": [
+                "-10.0% Velocidad al moverte apuntando",
+                "+10.0% Tiempo de apuntado con la mira"
+              ]
+            },
+            {
+              "nombre": "Empuñadura frontal de operador",
+              "ranura": "Acople",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": -4,
+                "alcance": 0,
+                "control": 7
+              },
+              "ventajas": [
+                "-13.9% Retroceso vertical"
+              ],
+              "desventajas": [
+                "+8.0% Tiempo de apuntado con la mira"
+              ]
+            },
+            {
+              "nombre": "Empuñadura frontal de ranger",
+              "ranura": "Acople",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 5,
+                "movilidad": -8,
+                "alcance": 0,
+                "control": 7
+              },
+              "ventajas": [
+                "-12.9% Retroceso vertical",
+                "-12.2% Dispersión al apuntar",
+                "-3.7% Retroceso horizontal"
+              ],
+              "desventajas": [
+                "-10.0% Velocidad al moverte apuntando",
+                "+15.0% Tiempo de apuntado con la mira"
+              ]
+            },
+            {
+              "nombre": "Empuñadura frontal táctica A",
+              "ranura": "Acople",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 3,
+                "movilidad": -1,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "-10.0% Dispersión al apuntar"
+              ],
+              "desventajas": [
+                "-1.0% Velocidad de movimiento",
+                "-5.0% Velocidad al moverte apuntando"
+              ]
+            },
+            {
+              "nombre": "Empuñadura frontal táctica B",
+              "ranura": "Acople",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 7,
+                "movilidad": -4,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "-5.2% Dispersión al apuntar",
+                "-13.2% Retroceso horizontal"
+              ],
+              "desventajas": [
+                "+8.0% Tiempo de apuntado con la mira",
+                "-6.0% Velocidad al moverte apuntando"
+              ]
+            },
+            {
+              "nombre": "Cargador ampliado a 40 balas",
+              "ranura": "Munición",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": -1,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "+10 Capacidad del cargador"
+              ],
+              "desventajas": [
+                "+3.0% Tiempo de recarga"
+              ]
+            },
+            {
+              "nombre": "Cargador ampliado a 48 balas",
+              "ranura": "Munición",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": -3,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "+18 Capacidad del cargador"
+              ],
+              "desventajas": [
+                "-1.0% Velocidad de movimiento",
+                "+7.0% Tiempo de recarga",
+                "+3.5% Tiempo de apuntado con la mira"
+              ]
+            },
+            {
+              "nombre": "Adhesivo de empuñadura granulado",
+              "ranura": "Agarre trasero",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 6,
+                "movilidad": -1,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "-11.6% Dispersión al apuntar"
+              ],
+              "desventajas": [
+                "-4.0% Velocidad al moverte apuntando"
+              ]
+            },
+            {
+              "nombre": "Empuñadura de adhesivo engomado",
+              "ranura": "Agarre trasero",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": -3,
+                "movilidad": 0,
+                "alcance": 0,
+                "control": 6
+              },
+              "ventajas": [
+                "-13.2% Retroceso vertical"
+              ],
+              "desventajas": [
+                "+9.2% Dispersión al apuntar"
+              ]
+            },
+            {
+              "nombre": "Adhesivo de empuñadura punteado",
+              "ranura": "Agarre trasero",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": -5,
+                "movilidad": 4,
+                "alcance": 0,
+                "control": -2
+              },
+              "ventajas": [
+                "-5.0% Tiempo de apuntado con la mira",
+                "-15.0% Retardo para esprintar al disparar"
+              ],
+              "desventajas": [
+                "+12.0% Dispersión al apuntar",
+                "+3.2% Retroceso horizontal",
+                "+3.2% Retroceso vertical"
+              ]
+            }
+          ]
+        },
+        {
+          "nombre": "Type 25",
+          "categoria": "Fusil de asalto",
+          "stats": {
+            "dano": 24,
+            "cadencia": 85,
+            "precision": 44,
+            "movilidad": 83,
+            "alcance": 47,
+            "control": 46
+          },
+          "accesorios": [
+            {
+              "nombre": "Silenciador táctico",
+              "ranura": "Boca de cañón",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": -2,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "Silenciado"
+              ],
+              "desventajas": [
+                "+5.0% Tiempo de apuntado con la mira"
+              ]
+            },
+            {
+              "nombre": "Silenciador ligero OWC",
+              "ranura": "Boca de cañón",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": 0,
+                "alcance": -7,
+                "control": 0
+              },
+              "ventajas": [
+                "Silenciado"
+              ],
+              "desventajas": [
+                "-20.0% Alcance de daño"
+              ]
+            },
+            {
+              "nombre": "Silenciador monolítico",
+              "ranura": "Boca de cañón",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": -3,
+                "movilidad": -5,
+                "alcance": 8,
+                "control": 0
+              },
+              "ventajas": [
+                "Silenciado",
+                "+25.0% Alcance de daño"
+              ],
+              "desventajas": [
+                "+7.0% Dispersión al apuntar",
+                "+12.0% Tiempo de apuntado con la mira"
+              ]
+            },
+            {
+              "nombre": "Compensador ligero OWC",
+              "ranura": "Boca de cañón",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": -2,
+                "alcance": 0,
+                "control": 6
+              },
+              "ventajas": [
+                "-11.1% Retroceso vertical",
+                "-7.0% Retroceso horizontal"
+              ],
+              "desventajas": [
+                "+5.0% Tiempo de apuntado con la mira",
+                "+8.0% Dispersión al apuntar"
+              ]
+            },
+            {
+              "nombre": "Supresor de fogonazo ligero de MIP",
+              "ranura": "Boca de cañón",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 2,
+                "movilidad": -2,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "Fogonazo oculto",
+                "-9.6% Dispersión al apuntar",
+                "-7.8% Dispersión sin apuntar"
+              ],
+              "desventajas": [
+                "+5.0% Tiempo de apuntado con la mira"
+              ]
+            },
+            {
+              "nombre": "Freno de boca ligero RTC",
+              "ranura": "Boca de cañón",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 1,
+                "movilidad": -2,
+                "alcance": 0,
+                "control": 4
+              },
+              "ventajas": [
+                "-10.5% Retroceso horizontal",
+                "-7.8% Retroceso vertical"
+              ],
+              "desventajas": [
+                "+5.0% Tiempo de apuntado con la mira",
+                "+8.0% Dispersión al apuntar"
+              ]
+            },
+            {
+              "nombre": "Ligero MIP",
+              "ranura": "Cañón",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": -3,
+                "movilidad": 3,
+                "alcance": 0,
+                "control": -1
+              },
+              "ventajas": [
+                "-8.0% Tiempo de apuntado con la mira"
+              ],
+              "desventajas": [
+                "+9.0% Dispersión al apuntar",
+                "+1.6% Retroceso horizontal",
+                "+1.6% Retroceso vertical"
+              ]
+            },
+            {
+              "nombre": "Cañón ligero (corto) MIP",
+              "ranura": "Cañón",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": -2,
+                "movilidad": 4,
+                "alcance": 0,
+                "control": -4
+              },
+              "ventajas": [
+                "-10.0% Tiempo de apuntado con la mira",
+                "+3.0% Velocidad de movimiento",
+                "+2.0% Velocidad al moverte apuntando"
+              ],
+              "desventajas": [
+                "+6.0% Dispersión al apuntar",
+                "+7.0% Retroceso vertical"
+              ]
+            },
+            {
+              "nombre": "Cañón ligero y extendido de MIP",
+              "ranura": "Cañón",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 4,
+                "movilidad": -5,
+                "alcance": 6,
+                "control": 0
+              },
+              "ventajas": [
+                "-7.6% Dispersión al apuntar",
+                "+20.0% Alcance de daño",
+                "-8.0% Retroceso horizontal"
+              ],
+              "desventajas": [
+                "+12.0% Tiempo de apuntado con la mira"
+              ]
+            },
+            {
+              "nombre": "Mira de punto rojo clásica",
+              "ranura": "Mira",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": 0,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "Zoom"
+              ],
+              "desventajas": []
+            },
+            {
+              "nombre": "Mira táctica",
+              "ranura": "Mira",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": -3,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "Zoom"
+              ],
+              "desventajas": [
+                "+7.0% Tiempo de apuntado con la mira"
+              ]
+            },
+            {
+              "nombre": "Mira táctica x3 1",
+              "ranura": "Mira",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": -4,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "Zoom"
+              ],
+              "desventajas": [
+                "+8.0% Tiempo de apuntado con la mira"
+              ]
+            },
+            {
+              "nombre": "Mira táctica x3 2",
+              "ranura": "Mira",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": -4,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "Zoom"
+              ],
+              "desventajas": [
+                "+8.0% Tiempo de apuntado con la mira"
+              ]
+            },
+            {
+              "nombre": "Mira táctica x3 3",
+              "ranura": "Mira",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": -4,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "Zoom"
+              ],
+              "desventajas": [
+                "+8.0% Tiempo de apuntado con la mira"
+              ]
+            },
+            {
+              "nombre": "Mira táctica x4",
+              "ranura": "Mira",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": -4,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "Zoom"
+              ],
+              "desventajas": [
+                "+10.0% Tiempo de apuntado con la mira"
+              ]
+            },
+            {
+              "nombre": "Mira táctica x4.4 OWC",
+              "ranura": "Mira",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": -4,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "Zoom"
+              ],
+              "desventajas": [
+                "+10.0% Tiempo de apuntado con la mira"
+              ]
+            },
+            {
+              "nombre": "Mira táctica x4.4 RTC",
+              "ranura": "Mira",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": -4,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "Zoom"
+              ],
+              "desventajas": [
+                "+10.0% Tiempo de apuntado con la mira"
+              ]
+            },
+            {
+              "nombre": "Culata ligera YKM",
+              "ranura": "Culata",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": -3,
+                "movilidad": 2,
+                "alcance": 0,
+                "control": -1
+              },
+              "ventajas": [
+                "+20.0% Velocidad al moverte apuntando"
+              ],
+              "desventajas": [
+                "+6.8% Dispersión al apuntar",
+                "+1.6% Retroceso horizontal",
+                "+1.6% Retroceso vertical"
+              ]
+            },
+            {
+              "nombre": "Culata Combat YKM",
+              "ranura": "Culata",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": -6,
+                "movilidad": 6,
+                "alcance": 0,
+                "control": -2
+              },
+              "ventajas": [
+                "-15.0% Tiempo de apuntado con la mira"
+              ],
+              "desventajas": [
+                "+12.0% Dispersión al apuntar",
+                "+10.0% Estremecimiento por impacto",
+                "+3.2% Retroceso horizontal",
+                "+3.2% Retroceso vertical"
+              ]
+            },
+            {
+              "nombre": "Culata estable RTC",
+              "ranura": "Culata",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 9,
+                "movilidad": -2,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "-11.2% Dispersión al apuntar",
+                "-30.0% Estremecimiento por impacto",
+                "-10.0% Retroceso horizontal"
+              ],
+              "desventajas": [
+                "-10.0% Velocidad al moverte apuntando"
+              ]
+            },
+            {
+              "nombre": "Balas blindadas",
+              "ranura": "Ventaja",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": 0,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "Penetración de las balas"
+              ],
+              "desventajas": []
+            },
+            {
+              "nombre": "Prestidigitación",
+              "ranura": "Ventaja",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": 1,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "-15.0% Tiempo de recarga"
+              ],
+              "desventajas": []
+            },
+            {
+              "nombre": "Hiriente",
+              "ranura": "Ventaja",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": 0,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "Efecto de infligir heridas"
+              ],
+              "desventajas": []
+            },
+            {
+              "nombre": "Munición completa",
+              "ranura": "Ventaja",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": 0,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "Munición inicial máxima"
+              ],
+              "desventajas": []
+            },
+            {
+              "nombre": "Inhabilitar",
+              "ranura": "Ventaja",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": 0,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "Disparos en piernas y cuerpo afectan el movimiento enemigo"
+              ],
+              "desventajas": []
+            },
+            {
+              "nombre": "Duro",
+              "ranura": "Ventaja",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": 0,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "Acelerar tras reaparecer"
+              ],
+              "desventajas": []
+            },
+            {
+              "nombre": "Tiro lejano",
+              "ranura": "Ventaja",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": 0,
+                "alcance": 3,
+                "control": 0
+              },
+              "ventajas": [
+                "+10.0% Alcance de daño"
+              ],
+              "desventajas": []
+            },
+            {
+              "nombre": "Maestro cuerpo a cuerpo",
+              "ranura": "Ventaja",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": 0,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "Recuperación de balas tras una baja a corta distancia"
+              ],
+              "desventajas": []
+            },
+            {
+              "nombre": "Láser de 1 mW RTC",
+              "ranura": "Láser",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 2,
+                "movilidad": 0,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "-18.0% Dispersión sin apuntar"
+              ],
+              "desventajas": []
+            },
+            {
+              "nombre": "Láser de 5mW de MIP",
+              "ranura": "Láser",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 2,
+                "movilidad": 4,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "-17.0% Dispersión sin apuntar",
+                "-25.0% Retardo para esprintar al disparar"
+              ],
+              "desventajas": [
+                "Miras láser visibles"
+              ]
+            },
+            {
+              "nombre": "Láser táctico OWC",
+              "ranura": "Láser",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 4,
+                "movilidad": 3,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "-8.0% Tiempo de apuntado con la mira",
+                "-9.2% Dispersión al apuntar"
+              ],
+              "desventajas": [
+                "Miras láser visibles"
+              ]
+            },
+            {
+              "nombre": "Empuñadura frontal de ataque",
+              "ranura": "Acople",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 3,
+                "movilidad": -3,
+                "alcance": 0,
+                "control": 4
+              },
+              "ventajas": [
+                "-7.6% Retroceso vertical",
+                "-4.4% Dispersión al apuntar"
+              ],
+              "desventajas": [
+                "-1.0% Velocidad de movimiento",
+                "-15.0% Velocidad al moverte apuntando"
+              ]
+            },
+            {
+              "nombre": "Empuñadura frontal de mercenario",
+              "ranura": "Acople",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 2,
+                "movilidad": -6,
+                "alcance": 0,
+                "control": 3
+              },
+              "ventajas": [
+                "-6.9% Retroceso vertical",
+                "-11.2% Dispersión sin apuntar"
+              ],
+              "desventajas": [
+                "-10.0% Velocidad al moverte apuntando",
+                "+10.0% Tiempo de apuntado con la mira"
+              ]
+            },
+            {
+              "nombre": "Empuñadura frontal de operador",
+              "ranura": "Acople",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": -4,
+                "alcance": 0,
+                "control": 7
+              },
+              "ventajas": [
+                "-13.9% Retroceso vertical"
+              ],
+              "desventajas": [
+                "+8.0% Tiempo de apuntado con la mira"
+              ]
+            },
+            {
+              "nombre": "Empuñadura frontal de ranger",
+              "ranura": "Acople",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 5,
+                "movilidad": -8,
+                "alcance": 0,
+                "control": 7
+              },
+              "ventajas": [
+                "-12.9% Retroceso vertical",
+                "-12.2% Dispersión al apuntar",
+                "-3.7% Retroceso horizontal"
+              ],
+              "desventajas": [
+                "-10.0% Velocidad al moverte apuntando",
+                "+15.0% Tiempo de apuntado con la mira"
+              ]
+            },
+            {
+              "nombre": "Empuñadura frontal táctica A",
+              "ranura": "Acople",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 5,
+                "movilidad": -1,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "-10.0% Dispersión al apuntar",
+                "-6.4% Retroceso horizontal"
+              ],
+              "desventajas": [
+                "-1.0% Velocidad de movimiento",
+                "-5.0% Velocidad al moverte apuntando"
+              ]
+            },
+            {
+              "nombre": "Adhesivo de empuñadura granulado",
+              "ranura": "Agarre trasero",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 6,
+                "movilidad": -1,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "-11.6% Dispersión al apuntar"
+              ],
+              "desventajas": [
+                "-4.0% Velocidad al moverte apuntando"
+              ]
+            },
+            {
+              "nombre": "Empuñadura de adhesivo engomado",
+              "ranura": "Agarre trasero",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": -3,
+                "movilidad": 0,
+                "alcance": 0,
+                "control": 6
+              },
+              "ventajas": [
+                "-13.2% Retroceso vertical"
+              ],
+              "desventajas": [
+                "+9.2% Dispersión al apuntar"
+              ]
+            },
+            {
+              "nombre": "Adhesivo de empuñadura punteado",
+              "ranura": "Agarre trasero",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": -5,
+                "movilidad": 4,
+                "alcance": 0,
+                "control": -2
+              },
+              "ventajas": [
+                "-5.0% Tiempo de apuntado con la mira",
+                "-15.0% Retardo para esprintar al disparar"
+              ],
+              "desventajas": [
+                "+12.0% Dispersión al apuntar",
+                "+3.2% Retroceso horizontal",
+                "+3.2% Retroceso vertical"
+              ]
+            },
+            {
+              "nombre": "Cargador ampliado a 38 balas",
+              "ranura": "Munición",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": -1,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "+8 Capacidad del cargador"
+              ],
+              "desventajas": [
+                "-1.0% Velocidad de movimiento",
+                "+5.0% Tiempo de recarga"
+              ]
+            },
+            {
+              "nombre": "Cargador ampliado a 46 balas",
+              "ranura": "Munición",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": -5,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "+16 Capacidad del cargador"
+              ],
+              "desventajas": [
+                "-3.0% Velocidad de movimiento",
+                "-3.0% Velocidad al moverte apuntando",
+                "+9.0% Tiempo de recarga",
+                "+6.0% Tiempo de apuntado con la mira"
+              ]
+            },
+            {
+              "nombre": "Recarga rápida",
+              "ranura": "Munición",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": 2,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "-25.0% Tiempo de recarga"
+              ],
+              "desventajas": []
+            },
+            {
+              "nombre": "Recarga rápida de 42 balas",
+              "ranura": "Munición",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": -4,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "+12 Capacidad del cargador",
+                "-10.0% Tiempo de recarga"
+              ],
+              "desventajas": [
+                "+8.0% Tiempo de apuntado con la mira",
+                "-3.0% Velocidad de movimiento",
+                "-3.0% Velocidad al moverte apuntando"
+              ]
+            },
+            {
+              "nombre": "Recarga de fuerza vulnerante",
+              "ranura": "Munición",
+              "cambios": {
+                "dano": 4,
+                "cadencia": 0,
+                "precision": -6,
+                "movilidad": 0,
+                "alcance": 4,
+                "control": -5
+              },
+              "ventajas": [
+                "+8 Capacidad del cargador",
+                "+15.0% Alcance de daño",
+                "+4 Daño",
+                "Multiplicador de daño por parte del cuerpo"
+              ],
+              "desventajas": [
+                "+10.0% Retroceso vertical",
+                "+8.0% Dispersión al apuntar",
+                "+10.0% Retroceso horizontal"
+              ]
+            }
+          ]
+        },
+        {
+          "nombre": "M16",
+          "categoria": "Fusil de asalto",
+          "stats": {
+            "dano": 30,
+            "cadencia": 82,
+            "precision": 81,
+            "movilidad": 83,
+            "alcance": 62,
+            "control": 68
+          },
+          "accesorios": [
+            {
+              "nombre": "Silenciador táctico",
+              "ranura": "Boca de cañón",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": -2,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "Silenciado"
+              ],
+              "desventajas": [
+                "+5.0% Tiempo de apuntado con la mira"
+              ]
+            },
+            {
+              "nombre": "Silenciador ligero OWC",
+              "ranura": "Boca de cañón",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": 0,
+                "alcance": -7,
+                "control": 0
+              },
+              "ventajas": [
+                "Silenciado"
+              ],
+              "desventajas": [
+                "-20.0% Alcance de daño"
+              ]
+            },
+            {
+              "nombre": "Silenciador monolítico",
+              "ranura": "Boca de cañón",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": -3,
+                "movilidad": -5,
+                "alcance": 8,
+                "control": 0
+              },
+              "ventajas": [
+                "Silenciado",
+                "+25.0% Alcance de daño"
+              ],
+              "desventajas": [
+                "+7.0% Dispersión al apuntar",
+                "+12.0% Tiempo de apuntado con la mira"
+              ]
+            },
+            {
+              "nombre": "Compensador ligero OWC",
+              "ranura": "Boca de cañón",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": -2,
+                "alcance": 0,
+                "control": 6
+              },
+              "ventajas": [
+                "-11.1% Retroceso vertical",
+                "-7.0% Retroceso horizontal"
+              ],
+              "desventajas": [
+                "+5.0% Tiempo de apuntado con la mira",
+                "+8.0% Dispersión al apuntar"
+              ]
+            },
+            {
+              "nombre": "Supresor de fogonazo ligero de MIP",
+              "ranura": "Boca de cañón",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 2,
+                "movilidad": -2,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "Fogonazo oculto",
+                "-9.6% Dispersión al apuntar",
+                "-7.8% Dispersión sin apuntar"
+              ],
+              "desventajas": [
+                "+5.0% Tiempo de apuntado con la mira"
+              ]
+            },
+            {
+              "nombre": "Freno de boca ligero RTC",
+              "ranura": "Boca de cañón",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 1,
+                "movilidad": -2,
+                "alcance": 0,
+                "control": 4
+              },
+              "ventajas": [
+                "-10.5% Retroceso horizontal",
+                "-7.8% Retroceso vertical"
+              ],
+              "desventajas": [
+                "+5.0% Tiempo de apuntado con la mira",
+                "+8.0% Dispersión al apuntar"
+              ]
+            },
+            {
+              "nombre": "Cañón ligero (corto) MIP",
+              "ranura": "Cañón",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": -1,
+                "movilidad": 5,
+                "alcance": 0,
+                "control": -5
+              },
+              "ventajas": [
+                "-12.0% Tiempo de apuntado con la mira",
+                "+3.0% Velocidad de movimiento",
+                "+2.0% Velocidad al moverte apuntando"
+              ],
+              "desventajas": [
+                "+3.0% Dispersión al apuntar",
+                "+9.6% Retroceso vertical"
+              ]
+            },
+            {
+              "nombre": "Tirador OWC",
+              "ranura": "Cañón",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 4,
+                "movilidad": -9,
+                "alcance": 11,
+                "control": 4
+              },
+              "ventajas": [
+                "-4.4% Dispersión al apuntar",
+                "+35.0% Alcance de daño",
+                "-8.2% Retroceso horizontal",
+                "-8.2% Retroceso vertical"
+              ],
+              "desventajas": [
+                "-4.0% Velocidad de movimiento",
+                "-12.0% Velocidad al moverte apuntando",
+                "+16.0% Tiempo de apuntado con la mira"
+              ]
+            },
+            {
+              "nombre": "Silenciador integrado y ligero de YKM",
+              "ranura": "Cañón",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": -2,
+                "movilidad": 3,
+                "alcance": 0,
+                "control": -5
+              },
+              "ventajas": [
+                "Silenciado",
+                "-8.0% Tiempo de apuntado con la mira"
+              ],
+              "desventajas": [
+                "+4.8% Dispersión al apuntar",
+                "+1.6% Retroceso horizontal",
+                "+7.4% Retroceso vertical"
+              ]
+            },
+            {
+              "nombre": "Mira de punto rojo clásica",
+              "ranura": "Mira",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": 0,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "Zoom"
+              ],
+              "desventajas": []
+            },
+            {
+              "nombre": "Mira táctica",
+              "ranura": "Mira",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": -3,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "Zoom"
+              ],
+              "desventajas": [
+                "+7.0% Tiempo de apuntado con la mira"
+              ]
+            },
+            {
+              "nombre": "Mira táctica x3 1",
+              "ranura": "Mira",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": -4,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "Zoom"
+              ],
+              "desventajas": [
+                "+8.0% Tiempo de apuntado con la mira"
+              ]
+            },
+            {
+              "nombre": "Mira táctica x3 2",
+              "ranura": "Mira",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": -4,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "Zoom"
+              ],
+              "desventajas": [
+                "+8.0% Tiempo de apuntado con la mira"
+              ]
+            },
+            {
+              "nombre": "Mira táctica x3 3",
+              "ranura": "Mira",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": -4,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "Zoom"
+              ],
+              "desventajas": [
+                "+8.0% Tiempo de apuntado con la mira"
+              ]
+            },
+            {
+              "nombre": "Mira táctica x4",
+              "ranura": "Mira",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": -4,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "Zoom"
+              ],
+              "desventajas": [
+                "+10.0% Tiempo de apuntado con la mira"
+              ]
+            },
+            {
+              "nombre": "Mira táctica x4.4 OWC",
+              "ranura": "Mira",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": -4,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "Zoom"
+              ],
+              "desventajas": [
+                "+10.0% Tiempo de apuntado con la mira"
+              ]
+            },
+            {
+              "nombre": "Mira táctica x4.4 RTC",
+              "ranura": "Mira",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": -4,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "Zoom"
+              ],
+              "desventajas": [
+                "+10.0% Tiempo de apuntado con la mira"
+              ]
+            },
+            {
+              "nombre": "Sin culata",
+              "ranura": "Culata",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": -4,
+                "movilidad": 7,
+                "alcance": 0,
+                "control": -6
+              },
+              "ventajas": [
+                "-14.0% Tiempo de apuntado con la mira",
+                "+3.0% Velocidad de movimiento",
+                "+10.0% Velocidad al moverte apuntando"
+              ],
+              "desventajas": [
+                "+9.6% Dispersión al apuntar",
+                "+8.0% Estremecimiento por impacto",
+                "+10.8% Retroceso vertical"
+              ]
+            },
+            {
+              "nombre": "Culata ligera YKM",
+              "ranura": "Culata",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": -4,
+                "movilidad": 1,
+                "alcance": 0,
+                "control": -1
+              },
+              "ventajas": [
+                "+16.0% Velocidad al moverte apuntando"
+              ],
+              "desventajas": [
+                "+8.4% Dispersión al apuntar",
+                "+1.8% Retroceso horizontal",
+                "+1.8% Retroceso vertical"
+              ]
+            },
+            {
+              "nombre": "Culata Combat YKM",
+              "ranura": "Culata",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": -5,
+                "movilidad": 3,
+                "alcance": 0,
+                "control": -3
+              },
+              "ventajas": [
+                "+6.0% Velocidad al moverte apuntando",
+                "-8.0% Tiempo de apuntado con la mira"
+              ],
+              "desventajas": [
+                "+10.0% Dispersión al apuntar",
+                "+8.0% Estremecimiento por impacto",
+                "+3.9% Retroceso horizontal",
+                "+3.9% Retroceso vertical"
+              ]
+            },
+            {
+              "nombre": "Culata Strike de MIP",
+              "ranura": "Culata",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 7,
+                "movilidad": -2,
+                "alcance": 0,
+                "control": 5
+              },
+              "ventajas": [
+                "-6.6% Dispersión al apuntar",
+                "-15.0% Estremecimiento por impacto",
+                "-6.7% Retroceso horizontal",
+                "-10.0% Retroceso vertical"
+              ],
+              "desventajas": [
+                "-12.0% Velocidad al moverte apuntando"
+              ]
+            },
+            {
+              "nombre": "Balas blindadas",
+              "ranura": "Ventaja",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": 0,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "Penetración de las balas"
+              ],
+              "desventajas": []
+            },
+            {
+              "nombre": "Prestidigitación",
+              "ranura": "Ventaja",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": 1,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "-15.0% Tiempo de recarga"
+              ],
+              "desventajas": []
+            },
+            {
+              "nombre": "Fuego salvaje",
+              "ranura": "Ventaja",
+              "cambios": {
+                "dano": 0,
+                "cadencia": -21,
+                "precision": 0,
+                "movilidad": 0,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "Cambia a fuego automático",
+                "+8.0% Velocidad al moverte apuntando",
+                "+3.0% Velocidad de movimiento"
+              ],
+              "desventajas": [
+                "Intervalo de disparo",
+                "Multiplicador de daño por parte del cuerpo",
+                "+5.0% Estremecimiento por impacto"
+              ]
+            },
+            {
+              "nombre": "Tiro lejano",
+              "ranura": "Ventaja",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": 0,
+                "alcance": 3,
+                "control": 0
+              },
+              "ventajas": [
+                "+10.0% Alcance de daño"
+              ],
+              "desventajas": []
+            },
+            {
+              "nombre": "Láser de 1 mW RTC",
+              "ranura": "Láser",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 2,
+                "movilidad": 0,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "-18.0% Dispersión sin apuntar"
+              ],
+              "desventajas": []
+            },
+            {
+              "nombre": "Láser de 5mW de MIP",
+              "ranura": "Láser",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 2,
+                "movilidad": 4,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "-17.0% Dispersión sin apuntar",
+                "-25.0% Retardo para esprintar al disparar"
+              ],
+              "desventajas": [
+                "Miras láser visibles"
+              ]
+            },
+            {
+              "nombre": "Láser táctico OWC",
+              "ranura": "Láser",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 2,
+                "movilidad": 3,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "-8.0% Tiempo de apuntado con la mira",
+                "-9.2% Dispersión al apuntar"
+              ],
+              "desventajas": [
+                "Miras láser visibles"
+              ]
+            },
+            {
+              "nombre": "Empuñadura frontal de ataque",
+              "ranura": "Acople",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 3,
+                "movilidad": -3,
+                "alcance": 0,
+                "control": 4
+              },
+              "ventajas": [
+                "-7.6% Retroceso vertical",
+                "-4.4% Dispersión al apuntar"
+              ],
+              "desventajas": [
+                "-1.0% Velocidad de movimiento",
+                "-15.0% Velocidad al moverte apuntando"
+              ]
+            },
+            {
+              "nombre": "Empuñadura frontal de mercenario",
+              "ranura": "Acople",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 2,
+                "movilidad": -6,
+                "alcance": 0,
+                "control": 3
+              },
+              "ventajas": [
+                "-6.9% Retroceso vertical",
+                "-11.2% Dispersión sin apuntar"
+              ],
+              "desventajas": [
+                "-10.0% Velocidad al moverte apuntando",
+                "+10.0% Tiempo de apuntado con la mira"
+              ]
+            },
+            {
+              "nombre": "Empuñadura frontal de operador",
+              "ranura": "Acople",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": -4,
+                "alcance": 0,
+                "control": 7
+              },
+              "ventajas": [
+                "-13.9% Retroceso vertical"
+              ],
+              "desventajas": [
+                "+8.0% Tiempo de apuntado con la mira"
+              ]
+            },
+            {
+              "nombre": "Empuñadura frontal de ranger",
+              "ranura": "Acople",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 5,
+                "movilidad": -8,
+                "alcance": 0,
+                "control": 7
+              },
+              "ventajas": [
+                "-12.9% Retroceso vertical",
+                "-12.2% Dispersión al apuntar",
+                "-3.7% Retroceso horizontal"
+              ],
+              "desventajas": [
+                "-10.0% Velocidad al moverte apuntando",
+                "+15.0% Tiempo de apuntado con la mira"
+              ]
+            },
+            {
+              "nombre": "Empuñadura frontal táctica A",
+              "ranura": "Acople",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 6,
+                "movilidad": -1,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "-10.0% Dispersión al apuntar",
+                "-10.0% Retroceso horizontal"
+              ],
+              "desventajas": [
+                "-1.0% Velocidad de movimiento",
+                "-5.0% Velocidad al moverte apuntando"
+              ]
+            },
+            {
+              "nombre": "Adhesivo de empuñadura granulado",
+              "ranura": "Agarre trasero",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 6,
+                "movilidad": -1,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "-11.6% Dispersión al apuntar"
+              ],
+              "desventajas": [
+                "-4.0% Velocidad al moverte apuntando"
+              ]
+            },
+            {
+              "nombre": "Empuñadura de adhesivo engomado",
+              "ranura": "Agarre trasero",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": -3,
+                "movilidad": 0,
+                "alcance": 0,
+                "control": 6
+              },
+              "ventajas": [
+                "-13.2% Retroceso vertical"
+              ],
+              "desventajas": [
+                "+9.2% Dispersión al apuntar"
+              ]
+            },
+            {
+              "nombre": "Adhesivo de empuñadura punteado",
+              "ranura": "Agarre trasero",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": -5,
+                "movilidad": 4,
+                "alcance": 0,
+                "control": -2
+              },
+              "ventajas": [
+                "-5.0% Tiempo de apuntado con la mira",
+                "-15.0% Retardo para esprintar al disparar"
+              ],
+              "desventajas": [
+                "+12.0% Dispersión al apuntar",
+                "+3.2% Retroceso horizontal",
+                "+3.2% Retroceso vertical"
+              ]
+            },
+            {
+              "nombre": "Cargador ampliado a 39 balas",
+              "ranura": "Munición",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": -1,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "+9 Capacidad del cargador"
+              ],
+              "desventajas": [
+                "-2.0% Velocidad de movimiento",
+                "+5.0% Tiempo de recarga"
+              ]
+            },
+            {
+              "nombre": "Cargador ampliado a 48 balas",
+              "ranura": "Munición",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": -3,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "+18 Capacidad del cargador"
+              ],
+              "desventajas": [
+                "-3.0% Velocidad de movimiento",
+                "+9.0% Tiempo de recarga",
+                "+3.5% Tiempo de apuntado con la mira"
+              ]
+            }
+          ]
+        },
+        {
+          "nombre": "AK-47",
+          "categoria": "Fusil de asalto",
+          "stats": {
+            "dano": 33,
+            "cadencia": 54,
+            "precision": 67,
+            "movilidad": 74,
+            "alcance": 58,
+            "control": 44
+          },
+          "accesorios": [
+            {
+              "nombre": "Silenciador táctico",
+              "ranura": "Boca de cañón",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": -2,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "Silenciado"
+              ],
+              "desventajas": [
+                "+5.0% Tiempo de apuntado con la mira"
+              ]
+            },
+            {
+              "nombre": "Silenciador ligero OWC",
+              "ranura": "Boca de cañón",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": 0,
+                "alcance": -7,
+                "control": 0
+              },
+              "ventajas": [
+                "Silenciado"
+              ],
+              "desventajas": [
+                "-20.0% Alcance de daño"
+              ]
+            },
+            {
+              "nombre": "Silenciador monolítico",
+              "ranura": "Boca de cañón",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": -3,
+                "movilidad": -5,
+                "alcance": 8,
+                "control": 0
+              },
+              "ventajas": [
+                "Silenciado",
+                "+25.0% Alcance de daño"
+              ],
+              "desventajas": [
+                "+7.0% Dispersión al apuntar",
+                "+12.0% Tiempo de apuntado con la mira"
+              ]
+            },
+            {
+              "nombre": "Compensador ligero OWC",
+              "ranura": "Boca de cañón",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": -2,
+                "alcance": 0,
+                "control": 6
+              },
+              "ventajas": [
+                "-11.1% Retroceso vertical",
+                "-7.0% Retroceso horizontal"
+              ],
+              "desventajas": [
+                "+5.0% Tiempo de apuntado con la mira",
+                "+8.0% Dispersión al apuntar"
+              ]
+            },
+            {
+              "nombre": "Supresor de fogonazo ligero de MIP",
+              "ranura": "Boca de cañón",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 2,
+                "movilidad": -2,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "Fogonazo oculto",
+                "-9.6% Dispersión al apuntar",
+                "-7.8% Dispersión sin apuntar"
+              ],
+              "desventajas": [
+                "+5.0% Tiempo de apuntado con la mira"
+              ]
+            },
+            {
+              "nombre": "Freno de boca ligero RTC",
+              "ranura": "Boca de cañón",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 1,
+                "movilidad": -2,
+                "alcance": 0,
+                "control": 4
+              },
+              "ventajas": [
+                "-10.5% Retroceso horizontal",
+                "-7.8% Retroceso vertical"
+              ],
+              "desventajas": [
+                "+5.0% Tiempo de apuntado con la mira",
+                "+8.0% Dispersión al apuntar"
+              ]
+            },
+            {
+              "nombre": "Cañón ligero (corto) MIP",
+              "ranura": "Cañón",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": -2,
+                "movilidad": 7,
+                "alcance": 0,
+                "control": -4
+              },
+              "ventajas": [
+                "-16.0% Tiempo de apuntado con la mira",
+                "+2.0% Velocidad de movimiento",
+                "+8.0% Velocidad al moverte apuntando"
+              ],
+              "desventajas": [
+                "+5.2% Dispersión al apuntar",
+                "+6.0% Retroceso vertical"
+              ]
+            },
+            {
+              "nombre": "Cañón ligero y extendido de MIP",
+              "ranura": "Cañón",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 2,
+                "movilidad": -4,
+                "alcance": 6,
+                "control": 0
+              },
+              "ventajas": [
+                "-6.8% Dispersión al apuntar",
+                "+20.0% Alcance de daño"
+              ],
+              "desventajas": [
+                "+10.0% Tiempo de apuntado con la mira"
+              ]
+            },
+            {
+              "nombre": "Ranger OWC",
+              "ranura": "Cañón",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 5,
+                "movilidad": -9,
+                "alcance": 12,
+                "control": 5
+              },
+              "ventajas": [
+                "-8.0% Dispersión al apuntar",
+                "+40.0% Alcance de daño",
+                "-11.0% Retroceso vertical",
+                "-6.8% Retroceso horizontal"
+              ],
+              "desventajas": [
+                "-5.0% Velocidad de movimiento",
+                "-8.0% Velocidad al moverte apuntando",
+                "+16.0% Tiempo de apuntado con la mira"
+              ]
+            },
+            {
+              "nombre": "Tirador OWC",
+              "ranura": "Cañón",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 6,
+                "movilidad": -13,
+                "alcance": 9,
+                "control": 7
+              },
+              "ventajas": [
+                "-8.4% Dispersión al apuntar",
+                "+30.0% Alcance de daño",
+                "-9.6% Retroceso horizontal",
+                "-14.8% Retroceso vertical"
+              ],
+              "desventajas": [
+                "-5.0% Velocidad de movimiento",
+                "-13.0% Velocidad al moverte apuntando",
+                "+25.0% Tiempo de apuntado con la mira"
+              ]
+            },
+            {
+              "nombre": "Cañón de empuñadura",
+              "ranura": "Cañón",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 15,
+                "movilidad": -18,
+                "alcance": 6,
+                "control": 12
+              },
+              "ventajas": [
+                "-40.0% Dispersión al apuntar",
+                "+20.0% Alcance de daño",
+                "-25.0% Retroceso vertical",
+                "-10.0% Retroceso horizontal"
+              ],
+              "desventajas": [
+                "-3.0% Velocidad de movimiento",
+                "-20.0% Velocidad al moverte apuntando",
+                "+35.0% Tiempo de apuntado con la mira"
+              ]
+            },
+            {
+              "nombre": "Mira de punto rojo clásica",
+              "ranura": "Mira",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": 0,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "Zoom"
+              ],
+              "desventajas": []
+            },
+            {
+              "nombre": "Mira táctica",
+              "ranura": "Mira",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": -3,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "Zoom"
+              ],
+              "desventajas": [
+                "+7.0% Tiempo de apuntado con la mira"
+              ]
+            },
+            {
+              "nombre": "Mira táctica x3 1",
+              "ranura": "Mira",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": -4,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "Zoom"
+              ],
+              "desventajas": [
+                "+8.0% Tiempo de apuntado con la mira"
+              ]
+            },
+            {
+              "nombre": "Mira táctica x3 2",
+              "ranura": "Mira",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": -4,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "Zoom"
+              ],
+              "desventajas": [
+                "+8.0% Tiempo de apuntado con la mira"
+              ]
+            },
+            {
+              "nombre": "Mira táctica x3 3",
+              "ranura": "Mira",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": -4,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "Zoom"
+              ],
+              "desventajas": [
+                "+8.0% Tiempo de apuntado con la mira"
+              ]
+            },
+            {
+              "nombre": "Mira táctica x4",
+              "ranura": "Mira",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": -4,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "Zoom"
+              ],
+              "desventajas": [
+                "+10.0% Tiempo de apuntado con la mira"
+              ]
+            },
+            {
+              "nombre": "Mira táctica x4.4 OWC",
+              "ranura": "Mira",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": -4,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "Zoom"
+              ],
+              "desventajas": [
+                "+10.0% Tiempo de apuntado con la mira"
+              ]
+            },
+            {
+              "nombre": "Mira táctica x4.4 RTC",
+              "ranura": "Mira",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": -4,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "Zoom"
+              ],
+              "desventajas": [
+                "+10.0% Tiempo de apuntado con la mira"
+              ]
+            },
+            {
+              "nombre": "Sin culata",
+              "ranura": "Culata",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": -4,
+                "movilidad": 7,
+                "alcance": 0,
+                "control": -4
+              },
+              "ventajas": [
+                "-14.0% Tiempo de apuntado con la mira",
+                "+4.0% Velocidad de movimiento",
+                "+10.0% Velocidad al moverte apuntando"
+              ],
+              "desventajas": [
+                "+7.2% Dispersión al apuntar",
+                "+8.0% Estremecimiento por impacto",
+                "+7.4% Retroceso vertical"
+              ]
+            },
+            {
+              "nombre": "Culata ligera YKM",
+              "ranura": "Culata",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": -3,
+                "movilidad": 2,
+                "alcance": 0,
+                "control": -1
+              },
+              "ventajas": [
+                "+20.0% Velocidad al moverte apuntando"
+              ],
+              "desventajas": [
+                "+6.6% Dispersión al apuntar",
+                "+1.8% Retroceso horizontal",
+                "+1.8% Retroceso vertical"
+              ]
+            },
+            {
+              "nombre": "Culata Combat YKM",
+              "ranura": "Culata",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": -4,
+                "movilidad": 5,
+                "alcance": 0,
+                "control": -3
+              },
+              "ventajas": [
+                "-14.0% Tiempo de apuntado con la mira"
+              ],
+              "desventajas": [
+                "+4.0% Dispersión al apuntar",
+                "+6.0% Estremecimiento por impacto",
+                "+3.9% Retroceso horizontal",
+                "+3.9% Retroceso vertical"
+              ]
+            },
+            {
+              "nombre": "Culata de armazón OWC",
+              "ranura": "Culata",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": -4,
+                "movilidad": 5,
+                "alcance": 0,
+                "control": -1
+              },
+              "ventajas": [
+                "+15.0% Velocidad al moverte apuntando",
+                "-8.0% Tiempo de apuntado con la mira"
+              ],
+              "desventajas": [
+                "+8.0% Dispersión al apuntar",
+                "+6.0% Estremecimiento por impacto",
+                "+1.8% Retroceso horizontal",
+                "+1.8% Retroceso vertical"
+              ]
+            },
+            {
+              "nombre": "Culata Strike de MIP",
+              "ranura": "Culata",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 7,
+                "movilidad": -2,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "-7.0% Dispersión al apuntar",
+                "-15.0% Estremecimiento por impacto",
+                "-6.0% Retroceso horizontal"
+              ],
+              "desventajas": [
+                "-14.0% Velocidad al moverte apuntando"
+              ]
+            },
+            {
+              "nombre": "Balas blindadas",
+              "ranura": "Ventaja",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": 0,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "Penetración de las balas"
+              ],
+              "desventajas": []
+            },
+            {
+              "nombre": "Prestidigitación",
+              "ranura": "Ventaja",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": 1,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "-15.0% Tiempo de recarga"
+              ],
+              "desventajas": []
+            },
+            {
+              "nombre": "Maestro cuerpo a cuerpo",
+              "ranura": "Ventaja",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": 0,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "Recuperación de balas tras una baja a corta distancia"
+              ],
+              "desventajas": []
+            },
+            {
+              "nombre": "Tiro lejano",
+              "ranura": "Ventaja",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": 0,
+                "alcance": 3,
+                "control": 0
+              },
+              "ventajas": [
+                "+10.0% Alcance de daño"
+              ],
+              "desventajas": []
+            },
+            {
+              "nombre": "Láser de 1 mW RTC",
+              "ranura": "Láser",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 2,
+                "movilidad": 0,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "-18.0% Dispersión sin apuntar"
+              ],
+              "desventajas": []
+            },
+            {
+              "nombre": "Láser de 5mW de MIP",
+              "ranura": "Láser",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 2,
+                "movilidad": 4,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "-17.0% Dispersión sin apuntar",
+                "-25.0% Retardo para esprintar al disparar"
+              ],
+              "desventajas": [
+                "Miras láser visibles"
+              ]
+            },
+            {
+              "nombre": "Láser táctico OWC",
+              "ranura": "Láser",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 2,
+                "movilidad": 3,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "-8.0% Tiempo de apuntado con la mira",
+                "-9.2% Dispersión al apuntar"
+              ],
+              "desventajas": [
+                "Miras láser visibles"
+              ]
+            },
+            {
+              "nombre": "Empuñadura frontal de ataque",
+              "ranura": "Acople",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 3,
+                "movilidad": -3,
+                "alcance": 0,
+                "control": 4
+              },
+              "ventajas": [
+                "-7.6% Retroceso vertical",
+                "-4.4% Dispersión al apuntar"
+              ],
+              "desventajas": [
+                "-1.0% Velocidad de movimiento",
+                "-15.0% Velocidad al moverte apuntando"
+              ]
+            },
+            {
+              "nombre": "Empuñadura frontal de mercenario",
+              "ranura": "Acople",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 2,
+                "movilidad": -6,
+                "alcance": 0,
+                "control": 3
+              },
+              "ventajas": [
+                "-6.9% Retroceso vertical",
+                "-11.2% Dispersión sin apuntar"
+              ],
+              "desventajas": [
+                "-10.0% Velocidad al moverte apuntando",
+                "+10.0% Tiempo de apuntado con la mira"
+              ]
+            },
+            {
+              "nombre": "Empuñadura frontal de operador",
+              "ranura": "Acople",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": -4,
+                "alcance": 0,
+                "control": 7
+              },
+              "ventajas": [
+                "-13.9% Retroceso vertical"
+              ],
+              "desventajas": [
+                "+8.0% Tiempo de apuntado con la mira"
+              ]
+            },
+            {
+              "nombre": "Empuñadura frontal de ranger",
+              "ranura": "Acople",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 5,
+                "movilidad": -8,
+                "alcance": 0,
+                "control": 7
+              },
+              "ventajas": [
+                "-12.9% Retroceso vertical",
+                "-12.2% Dispersión al apuntar",
+                "-3.7% Retroceso horizontal"
+              ],
+              "desventajas": [
+                "-10.0% Velocidad al moverte apuntando",
+                "+15.0% Tiempo de apuntado con la mira"
+              ]
+            },
+            {
+              "nombre": "Empuñadura frontal táctica A",
+              "ranura": "Acople",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 3,
+                "movilidad": -1,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "-10.0% Dispersión al apuntar"
+              ],
+              "desventajas": [
+                "-1.0% Velocidad de movimiento",
+                "-5.0% Velocidad al moverte apuntando"
+              ]
+            },
+            {
+              "nombre": "Adhesivo de empuñadura granulado",
+              "ranura": "Agarre trasero",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 6,
+                "movilidad": -1,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "-11.6% Dispersión al apuntar"
+              ],
+              "desventajas": [
+                "-4.0% Velocidad al moverte apuntando"
+              ]
+            },
+            {
+              "nombre": "Empuñadura de adhesivo engomado",
+              "ranura": "Agarre trasero",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": -3,
+                "movilidad": 0,
+                "alcance": 0,
+                "control": 6
+              },
+              "ventajas": [
+                "-13.2% Retroceso vertical"
+              ],
+              "desventajas": [
+                "+9.2% Dispersión al apuntar"
+              ]
+            },
+            {
+              "nombre": "Adhesivo de empuñadura punteado",
+              "ranura": "Agarre trasero",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": -5,
+                "movilidad": 4,
+                "alcance": 0,
+                "control": -2
+              },
+              "ventajas": [
+                "-5.0% Tiempo de apuntado con la mira",
+                "-15.0% Retardo para esprintar al disparar"
+              ],
+              "desventajas": [
+                "+12.0% Dispersión al apuntar",
+                "+3.2% Retroceso horizontal",
+                "+3.2% Retroceso vertical"
+              ]
+            },
+            {
+              "nombre": "Cargador ampliado A",
+              "ranura": "Munición",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": -1,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "+10 Capacidad del cargador"
+              ],
+              "desventajas": [
+                "-2.0% Velocidad de movimiento",
+                "+5.0% Tiempo de recarga"
+              ]
+            },
+            {
+              "nombre": "Cargador ampliado grande B",
+              "ranura": "Munición",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": -3,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "+20 Capacidad del cargador"
+              ],
+              "desventajas": [
+                "-3.0% Velocidad de movimiento",
+                "+9.0% Tiempo de recarga",
+                "+3.5% Tiempo de apuntado con la mira"
+              ]
+            },
+            {
+              "nombre": "Munición de calibre 5.45",
+              "ranura": "Munición",
+              "cambios": {
+                "dano": -6,
+                "cadencia": 16,
+                "precision": 0,
+                "movilidad": 0,
+                "alcance": -8,
+                "control": 2
+              },
+              "ventajas": [
+                "-22.7 Intervalo de disparo",
+                "+10 Capacidad del cargador",
+                "-5.0% Retroceso vertical",
+                "+8.0% Velocidad al moverte apuntando"
+              ],
+              "desventajas": [
+                "-25.0% Alcance de daño",
+                "-10.0 Impacto de balas"
+              ]
+            }
+          ]
+        },
+        {
+          "nombre": "ASM10",
+          "categoria": "Fusil de asalto",
+          "stats": {
+            "dano": 34,
+            "cadencia": 54,
+            "precision": 72,
+            "movilidad": 68,
+            "alcance": 48,
+            "control": 52
+          },
+          "accesorios": [
+            {
+              "nombre": "Silenciador táctico",
+              "ranura": "Boca de cañón",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": -2,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "Silenciado"
+              ],
+              "desventajas": [
+                "+5.0% Tiempo de apuntado con la mira"
+              ]
+            },
+            {
+              "nombre": "Silenciador ligero OWC",
+              "ranura": "Boca de cañón",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": 0,
+                "alcance": -7,
+                "control": 0
+              },
+              "ventajas": [
+                "Silenciado"
+              ],
+              "desventajas": [
+                "-20.0% Alcance de daño"
+              ]
+            },
+            {
+              "nombre": "Silenciador monolítico",
+              "ranura": "Boca de cañón",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": -3,
+                "movilidad": -5,
+                "alcance": 6,
+                "control": 0
+              },
+              "ventajas": [
+                "Silenciado",
+                "+20.0% Alcance de daño"
+              ],
+              "desventajas": [
+                "+7.0% Dispersión al apuntar",
+                "+12.0% Tiempo de apuntado con la mira"
+              ]
+            },
+            {
+              "nombre": "Compensador ligero OWC",
+              "ranura": "Boca de cañón",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": -2,
+                "alcance": 0,
+                "control": 6
+              },
+              "ventajas": [
+                "-11.1% Retroceso vertical",
+                "-7.0% Retroceso horizontal"
+              ],
+              "desventajas": [
+                "+5.0% Tiempo de apuntado con la mira",
+                "+8.0% Dispersión al apuntar"
+              ]
+            },
+            {
+              "nombre": "Supresor de fogonazo ligero de MIP",
+              "ranura": "Boca de cañón",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 2,
+                "movilidad": -2,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "Fogonazo oculto",
+                "-9.6% Dispersión al apuntar",
+                "-7.8% Dispersión sin apuntar"
+              ],
+              "desventajas": [
+                "+5.0% Tiempo de apuntado con la mira"
+              ]
+            },
+            {
+              "nombre": "Freno de boca ligero RTC",
+              "ranura": "Boca de cañón",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 1,
+                "movilidad": -2,
+                "alcance": 0,
+                "control": 4
+              },
+              "ventajas": [
+                "-10.5% Retroceso horizontal",
+                "-7.8% Retroceso vertical"
+              ],
+              "desventajas": [
+                "+5.0% Tiempo de apuntado con la mira",
+                "+8.0% Dispersión al apuntar"
+              ]
+            },
+            {
+              "nombre": "Cañón ligero (corto) MIP",
+              "ranura": "Cañón",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": -4,
+                "movilidad": 4,
+                "alcance": 0,
+                "control": -4
+              },
+              "ventajas": [
+                "-10.0% Tiempo de apuntado con la mira",
+                "+2.0% Velocidad de movimiento",
+                "+2.0% Velocidad al moverte apuntando"
+              ],
+              "desventajas": [
+                "+11.2% Dispersión al apuntar",
+                "+6.0% Retroceso vertical"
+              ]
+            },
+            {
+              "nombre": "Ranger OWC",
+              "ranura": "Cañón",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 2,
+                "movilidad": -6,
+                "alcance": 8,
+                "control": 3
+              },
+              "ventajas": [
+                "-5.6% Dispersión al apuntar",
+                "+25.0% Alcance de daño",
+                "-7.7% Retroceso vertical",
+                "-0.8% Retroceso horizontal"
+              ],
+              "desventajas": [
+                "-3.0% Velocidad de movimiento",
+                "-8.0% Velocidad al moverte apuntando",
+                "+9.0% Tiempo de apuntado con la mira"
+              ]
+            },
+            {
+              "nombre": "Tirador OWC",
+              "ranura": "Cañón",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 6,
+                "movilidad": -7,
+                "alcance": 10,
+                "control": 7
+              },
+              "ventajas": [
+                "-5.0% Dispersión al apuntar",
+                "+33.0% Alcance de daño",
+                "-12.7% Retroceso horizontal",
+                "-14.0% Retroceso vertical"
+              ],
+              "desventajas": [
+                "-4.0% Velocidad de movimiento",
+                "-10.0% Velocidad al moverte apuntando",
+                "+12.0% Tiempo de apuntado con la mira"
+              ]
+            },
+            {
+              "nombre": "Branson",
+              "ranura": "Cañón",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 4,
+                "movilidad": -5,
+                "alcance": 0,
+                "control": 7
+              },
+              "ventajas": [
+                "-12.7% Retroceso horizontal",
+                "-14.0% Retroceso vertical",
+                "Dispara las dos primeras balas a mayor cadencia"
+              ],
+              "desventajas": [
+                "-2.0% Velocidad de movimiento",
+                "-5.0% Velocidad al moverte apuntando",
+                "+8.0% Tiempo de apuntado con la mira"
+              ]
+            },
+            {
+              "nombre": "Mira de punto rojo clásica",
+              "ranura": "Mira",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": 0,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "Zoom"
+              ],
+              "desventajas": []
+            },
+            {
+              "nombre": "Mira táctica",
+              "ranura": "Mira",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": -3,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "Zoom"
+              ],
+              "desventajas": [
+                "+7.0% Tiempo de apuntado con la mira"
+              ]
+            },
+            {
+              "nombre": "Mira táctica x3 1",
+              "ranura": "Mira",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": -4,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "Zoom"
+              ],
+              "desventajas": [
+                "+8.0% Tiempo de apuntado con la mira"
+              ]
+            },
+            {
+              "nombre": "Mira táctica x3 2",
+              "ranura": "Mira",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": -4,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "Zoom"
+              ],
+              "desventajas": [
+                "+8.0% Tiempo de apuntado con la mira"
+              ]
+            },
+            {
+              "nombre": "Mira táctica x3 3",
+              "ranura": "Mira",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": -4,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "Zoom"
+              ],
+              "desventajas": [
+                "+8.0% Tiempo de apuntado con la mira"
+              ]
+            },
+            {
+              "nombre": "Mira táctica x4",
+              "ranura": "Mira",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": -4,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "Zoom"
+              ],
+              "desventajas": [
+                "+10.0% Tiempo de apuntado con la mira"
+              ]
+            },
+            {
+              "nombre": "Mira táctica x4.4 OWC",
+              "ranura": "Mira",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": -4,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "Zoom"
+              ],
+              "desventajas": [
+                "+10.0% Tiempo de apuntado con la mira"
+              ]
+            },
+            {
+              "nombre": "Sin culata",
+              "ranura": "Culata",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": -5,
+                "movilidad": 9,
+                "alcance": 0,
+                "control": -6
+              },
+              "ventajas": [
+                "-17.0% Tiempo de apuntado con la mira",
+                "+3.0% Velocidad de movimiento",
+                "+15.0% Velocidad al moverte apuntando"
+              ],
+              "desventajas": [
+                "+9.6% Dispersión al apuntar",
+                "+10.0% Estremecimiento por impacto",
+                "+10.8% Retroceso vertical"
+              ]
+            },
+            {
+              "nombre": "Culata ligera YKM",
+              "ranura": "Culata",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": -3,
+                "movilidad": 2,
+                "alcance": 0,
+                "control": -1
+              },
+              "ventajas": [
+                "+20.0% Velocidad al moverte apuntando"
+              ],
+              "desventajas": [
+                "+5.0% Dispersión al apuntar",
+                "+1.6% Retroceso horizontal",
+                "+1.6% Retroceso vertical"
+              ]
+            },
+            {
+              "nombre": "Culata Combat YKM",
+              "ranura": "Culata",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": -4,
+                "movilidad": 4,
+                "alcance": 0,
+                "control": -4
+              },
+              "ventajas": [
+                "-12.0% Tiempo de apuntado con la mira"
+              ],
+              "desventajas": [
+                "+8.0% Dispersión al apuntar",
+                "+5.0% Estremecimiento por impacto",
+                "+3.7% Retroceso horizontal",
+                "+5.8% Retroceso vertical"
+              ]
+            },
+            {
+              "nombre": "Culata Strike de MIP",
+              "ranura": "Culata",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 6,
+                "movilidad": -2,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "-9.2% Dispersión al apuntar",
+                "-15.0% Estremecimiento por impacto",
+                "-6.0% Retroceso horizontal"
+              ],
+              "desventajas": [
+                "-12.0% Velocidad al moverte apuntando"
+              ]
+            },
+            {
+              "nombre": "Balas blindadas",
+              "ranura": "Ventaja",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": 0,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "Penetración de las balas"
+              ],
+              "desventajas": []
+            },
+            {
+              "nombre": "Prestidigitación",
+              "ranura": "Ventaja",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": 1,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "-15.0% Tiempo de recarga"
+              ],
+              "desventajas": []
+            },
+            {
+              "nombre": "Láser de 1 mW RTC",
+              "ranura": "Láser",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 2,
+                "movilidad": 0,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "-18.0% Dispersión sin apuntar"
+              ],
+              "desventajas": []
+            },
+            {
+              "nombre": "Láser de 5mW de MIP",
+              "ranura": "Láser",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 2,
+                "movilidad": 4,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "-17.0% Dispersión sin apuntar",
+                "-25.0% Retardo para esprintar al disparar"
+              ],
+              "desventajas": [
+                "Miras láser visibles"
+              ]
+            },
+            {
+              "nombre": "Láser táctico OWC",
+              "ranura": "Láser",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 2,
+                "movilidad": 3,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "-8.0% Tiempo de apuntado con la mira",
+                "-9.2% Dispersión al apuntar"
+              ],
+              "desventajas": [
+                "Miras láser visibles"
+              ]
+            },
+            {
+              "nombre": "Empuñadura frontal de ataque",
+              "ranura": "Acople",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 3,
+                "movilidad": -3,
+                "alcance": 0,
+                "control": 4
+              },
+              "ventajas": [
+                "-7.6% Retroceso vertical",
+                "-4.4% Dispersión al apuntar"
+              ],
+              "desventajas": [
+                "-1.0% Velocidad de movimiento",
+                "-15.0% Velocidad al moverte apuntando"
+              ]
+            },
+            {
+              "nombre": "Empuñadura frontal de mercenario",
+              "ranura": "Acople",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 2,
+                "movilidad": -6,
+                "alcance": 0,
+                "control": 3
+              },
+              "ventajas": [
+                "-6.9% Retroceso vertical",
+                "-11.2% Dispersión sin apuntar"
+              ],
+              "desventajas": [
+                "-10.0% Velocidad al moverte apuntando",
+                "+10.0% Tiempo de apuntado con la mira"
+              ]
+            },
+            {
+              "nombre": "Empuñadura frontal de operador",
+              "ranura": "Acople",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": -4,
+                "alcance": 0,
+                "control": 7
+              },
+              "ventajas": [
+                "-13.9% Retroceso vertical"
+              ],
+              "desventajas": [
+                "+8.0% Tiempo de apuntado con la mira"
+              ]
+            },
+            {
+              "nombre": "Empuñadura frontal de ranger",
+              "ranura": "Acople",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 5,
+                "movilidad": -8,
+                "alcance": 0,
+                "control": 7
+              },
+              "ventajas": [
+                "-12.9% Retroceso vertical",
+                "-12.2% Dispersión al apuntar",
+                "-3.7% Retroceso horizontal"
+              ],
+              "desventajas": [
+                "-10.0% Velocidad al moverte apuntando",
+                "+15.0% Tiempo de apuntado con la mira"
+              ]
+            },
+            {
+              "nombre": "Empuñadura frontal táctica A",
+              "ranura": "Acople",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 3,
+                "movilidad": -1,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "-10.0% Dispersión al apuntar"
+              ],
+              "desventajas": [
+                "-1.0% Velocidad de movimiento",
+                "-5.0% Velocidad al moverte apuntando"
+              ]
+            },
+            {
+              "nombre": "Adhesivo de empuñadura granulado",
+              "ranura": "Agarre trasero",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 6,
+                "movilidad": -1,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "-11.6% Dispersión al apuntar"
+              ],
+              "desventajas": [
+                "-4.0% Velocidad al moverte apuntando"
+              ]
+            },
+            {
+              "nombre": "Empuñadura de adhesivo engomado",
+              "ranura": "Agarre trasero",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": -3,
+                "movilidad": 0,
+                "alcance": 0,
+                "control": 6
+              },
+              "ventajas": [
+                "-13.2% Retroceso vertical"
+              ],
+              "desventajas": [
+                "+9.2% Dispersión al apuntar"
+              ]
+            },
+            {
+              "nombre": "Adhesivo de empuñadura punteado",
+              "ranura": "Agarre trasero",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": -5,
+                "movilidad": 4,
+                "alcance": 0,
+                "control": -2
+              },
+              "ventajas": [
+                "-5.0% Tiempo de apuntado con la mira",
+                "-15.0% Retardo para esprintar al disparar"
+              ],
+              "desventajas": [
+                "+12.0% Dispersión al apuntar",
+                "+3.2% Retroceso horizontal",
+                "+3.2% Retroceso vertical"
+              ]
+            },
+            {
+              "nombre": "Cargador ampliado a 33 balas",
+              "ranura": "Munición",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": -1,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "+8 Capacidad del cargador"
+              ],
+              "desventajas": [
+                "+4.0% Tiempo de recarga"
+              ]
+            },
+            {
+              "nombre": "Cargador ampliado a 40 balas",
+              "ranura": "Munición",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": -3,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "+15 Capacidad del cargador"
+              ],
+              "desventajas": [
+                "-2.0% Velocidad de movimiento",
+                "+6.0% Tiempo de recarga",
+                "+3.0% Tiempo de apuntado con la mira"
+              ]
+            }
+          ]
+        },
+        {
+          "nombre": "M4",
+          "categoria": "Fusil de asalto",
+          "stats": {
+            "dano": 26,
+            "cadencia": 68,
+            "precision": 59,
+            "movilidad": 81,
+            "alcance": 58,
+            "control": 54
+          },
+          "accesorios": [
+            {
+              "nombre": "Silenciador táctico",
+              "ranura": "Boca de cañón",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": -2,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "Silenciado"
+              ],
+              "desventajas": [
+                "+5.0% Tiempo de apuntado con la mira"
+              ]
+            },
+            {
+              "nombre": "Silenciador ligero OWC",
+              "ranura": "Boca de cañón",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": 0,
+                "alcance": -7,
+                "control": 0
+              },
+              "ventajas": [
+                "Silenciado"
+              ],
+              "desventajas": [
+                "-20.0% Alcance de daño"
+              ]
+            },
+            {
+              "nombre": "Silenciador monolítico",
+              "ranura": "Boca de cañón",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": -3,
+                "movilidad": -5,
+                "alcance": 8,
+                "control": 0
+              },
+              "ventajas": [
+                "Silenciado",
+                "+25.0% Alcance de daño"
+              ],
+              "desventajas": [
+                "+7.0% Dispersión al apuntar",
+                "+12.0% Tiempo de apuntado con la mira"
+              ]
+            },
+            {
+              "nombre": "Compensador ligero OWC",
+              "ranura": "Boca de cañón",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": -2,
+                "alcance": 0,
+                "control": 6
+              },
+              "ventajas": [
+                "-11.1% Retroceso vertical",
+                "-7.0% Retroceso horizontal"
+              ],
+              "desventajas": [
+                "+5.0% Tiempo de apuntado con la mira",
+                "+8.0% Dispersión al apuntar"
+              ]
+            },
+            {
+              "nombre": "Supresor de fogonazo ligero de MIP",
+              "ranura": "Boca de cañón",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 2,
+                "movilidad": -2,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "Fogonazo oculto",
+                "-9.6% Dispersión al apuntar",
+                "-7.8% Dispersión sin apuntar"
+              ],
+              "desventajas": [
+                "+5.0% Tiempo de apuntado con la mira"
+              ]
+            },
+            {
+              "nombre": "Freno de boca ligero RTC",
+              "ranura": "Boca de cañón",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 1,
+                "movilidad": -2,
+                "alcance": 0,
+                "control": 4
+              },
+              "ventajas": [
+                "-10.5% Retroceso horizontal",
+                "-7.8% Retroceso vertical"
+              ],
+              "desventajas": [
+                "+5.0% Tiempo de apuntado con la mira",
+                "+8.0% Dispersión al apuntar"
+              ]
+            },
+            {
+              "nombre": "Ligero MIP",
+              "ranura": "Cañón",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": -2,
+                "movilidad": 4,
+                "alcance": 0,
+                "control": -2
+              },
+              "ventajas": [
+                "-10.0% Tiempo de apuntado con la mira"
+              ],
+              "desventajas": [
+                "+4.8% Dispersión al apuntar",
+                "+1.6% Retroceso horizontal",
+                "+3.2% Retroceso vertical"
+              ]
+            },
+            {
+              "nombre": "Cañón ligero (corto) MIP",
+              "ranura": "Cañón",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": -2,
+                "movilidad": 8,
+                "alcance": 0,
+                "control": -7
+              },
+              "ventajas": [
+                "-14.0% Tiempo de apuntado con la mira",
+                "+4.0% Velocidad de movimiento",
+                "+12.0% Velocidad al moverte apuntando"
+              ],
+              "desventajas": [
+                "+6.2% Dispersión al apuntar",
+                "+10.9% Retroceso vertical"
+              ]
+            },
+            {
+              "nombre": "Ranger OWC",
+              "ranura": "Cañón",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 5,
+                "movilidad": -5,
+                "alcance": 6,
+                "control": 7
+              },
+              "ventajas": [
+                "-5.6% Dispersión al apuntar",
+                "+20.0% Alcance de daño",
+                "-14.4% Retroceso vertical",
+                "-6.8% Retroceso horizontal"
+              ],
+              "desventajas": [
+                "-1.0% Velocidad de movimiento",
+                "-6.0% Velocidad al moverte apuntando",
+                "+8.0% Tiempo de apuntado con la mira"
+              ]
+            },
+            {
+              "nombre": "Tirador OWC",
+              "ranura": "Cañón",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 6,
+                "movilidad": -10,
+                "alcance": 11,
+                "control": 8
+              },
+              "ventajas": [
+                "-8.0% Dispersión al apuntar",
+                "+35.0% Alcance de daño",
+                "-8.5% Retroceso horizontal",
+                "-15.1% Retroceso vertical"
+              ],
+              "desventajas": [
+                "-4.0% Velocidad de movimiento",
+                "-16.0% Velocidad al moverte apuntando",
+                "+17.0% Tiempo de apuntado con la mira"
+              ]
+            },
+            {
+              "nombre": "Silenciador integrado y ligero de YKM",
+              "ranura": "Cañón",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": -2,
+                "movilidad": 3,
+                "alcance": 0,
+                "control": -5
+              },
+              "ventajas": [
+                "Silenciado",
+                "-8.0% Tiempo de apuntado con la mira"
+              ],
+              "desventajas": [
+                "+4.8% Dispersión al apuntar",
+                "+1.6% Retroceso horizontal",
+                "+7.4% Retroceso vertical"
+              ]
+            },
+            {
+              "nombre": "Mira de punto rojo clásica",
+              "ranura": "Mira",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": 0,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "Zoom"
+              ],
+              "desventajas": []
+            },
+            {
+              "nombre": "Mira táctica",
+              "ranura": "Mira",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": -3,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "Zoom"
+              ],
+              "desventajas": [
+                "+7.0% Tiempo de apuntado con la mira"
+              ]
+            },
+            {
+              "nombre": "Mira táctica x3 1",
+              "ranura": "Mira",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": -4,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "Zoom"
+              ],
+              "desventajas": [
+                "+8.0% Tiempo de apuntado con la mira"
+              ]
+            },
+            {
+              "nombre": "Mira táctica x3 2",
+              "ranura": "Mira",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": -4,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "Zoom"
+              ],
+              "desventajas": [
+                "+8.0% Tiempo de apuntado con la mira"
+              ]
+            },
+            {
+              "nombre": "Mira táctica x3 3",
+              "ranura": "Mira",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": -4,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "Zoom"
+              ],
+              "desventajas": [
+                "+8.0% Tiempo de apuntado con la mira"
+              ]
+            },
+            {
+              "nombre": "Mira táctica x4",
+              "ranura": "Mira",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": -4,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "Zoom"
+              ],
+              "desventajas": [
+                "+10.0% Tiempo de apuntado con la mira"
+              ]
+            },
+            {
+              "nombre": "Mira táctica x4.4 OWC",
+              "ranura": "Mira",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": -4,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "Zoom"
+              ],
+              "desventajas": [
+                "+10.0% Tiempo de apuntado con la mira"
+              ]
+            },
+            {
+              "nombre": "Sin culata",
+              "ranura": "Culata",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": -4,
+                "movilidad": 7,
+                "alcance": 0,
+                "control": -7
+              },
+              "ventajas": [
+                "-15.0% Tiempo de apuntado con la mira",
+                "+3.0% Velocidad de movimiento",
+                "+10.0% Velocidad al moverte apuntando"
+              ],
+              "desventajas": [
+                "+7.2% Dispersión al apuntar",
+                "+8.0% Estremecimiento por impacto",
+                "+12.9% Retroceso vertical"
+              ]
+            },
+            {
+              "nombre": "Culata ligera YKM",
+              "ranura": "Culata",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": -3,
+                "movilidad": 2,
+                "alcance": 0,
+                "control": -1
+              },
+              "ventajas": [
+                "+20.0% Velocidad al moverte apuntando"
+              ],
+              "desventajas": [
+                "+6.6% Dispersión al apuntar",
+                "+1.8% Retroceso horizontal",
+                "+1.8% Retroceso vertical"
+              ]
+            },
+            {
+              "nombre": "Culata Combat YKM",
+              "ranura": "Culata",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": -4,
+                "movilidad": 4,
+                "alcance": 0,
+                "control": -3
+              },
+              "ventajas": [
+                "-10.0% Tiempo de apuntado con la mira"
+              ],
+              "desventajas": [
+                "+4.0% Dispersión al apuntar",
+                "+8.0% Estremecimiento por impacto",
+                "+3.9% Retroceso horizontal",
+                "+3.9% Retroceso vertical"
+              ]
+            },
+            {
+              "nombre": "Culata estable RTC",
+              "ranura": "Culata",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 8,
+                "movilidad": -3,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "-9.8% Dispersión al apuntar",
+                "-15.0% Estremecimiento por impacto",
+                "-8.8% Retroceso horizontal"
+              ],
+              "desventajas": [
+                "-17.0% Velocidad al moverte apuntando"
+              ]
+            },
+            {
+              "nombre": "Balas blindadas",
+              "ranura": "Ventaja",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": 0,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "Penetración de las balas"
+              ],
+              "desventajas": []
+            },
+            {
+              "nombre": "Prestidigitación",
+              "ranura": "Ventaja",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": 1,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "-15.0% Tiempo de recarga"
+              ],
+              "desventajas": []
+            },
+            {
+              "nombre": "Láser de 1 mW RTC",
+              "ranura": "Láser",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 2,
+                "movilidad": 0,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "-18.0% Dispersión sin apuntar"
+              ],
+              "desventajas": []
+            },
+            {
+              "nombre": "Láser de 5mW de MIP",
+              "ranura": "Láser",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 2,
+                "movilidad": 4,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "-17.0% Dispersión sin apuntar",
+                "-25.0% Retardo para esprintar al disparar"
+              ],
+              "desventajas": [
+                "Miras láser visibles"
+              ]
+            },
+            {
+              "nombre": "Láser táctico OWC",
+              "ranura": "Láser",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 2,
+                "movilidad": 3,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "-8.0% Tiempo de apuntado con la mira",
+                "-9.2% Dispersión al apuntar"
+              ],
+              "desventajas": [
+                "Miras láser visibles"
+              ]
+            },
+            {
+              "nombre": "Empuñadura frontal de ataque",
+              "ranura": "Acople",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 3,
+                "movilidad": -3,
+                "alcance": 0,
+                "control": 4
+              },
+              "ventajas": [
+                "-7.6% Retroceso vertical",
+                "-4.4% Dispersión al apuntar"
+              ],
+              "desventajas": [
+                "-1.0% Velocidad de movimiento",
+                "-15.0% Velocidad al moverte apuntando"
+              ]
+            },
+            {
+              "nombre": "Empuñadura frontal de mercenario",
+              "ranura": "Acople",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 2,
+                "movilidad": -6,
+                "alcance": 0,
+                "control": 3
+              },
+              "ventajas": [
+                "-6.9% Retroceso vertical",
+                "-11.2% Dispersión sin apuntar"
+              ],
+              "desventajas": [
+                "-10.0% Velocidad al moverte apuntando",
+                "+10.0% Tiempo de apuntado con la mira"
+              ]
+            },
+            {
+              "nombre": "Empuñadura frontal de operador",
+              "ranura": "Acople",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": -4,
+                "alcance": 0,
+                "control": 7
+              },
+              "ventajas": [
+                "-13.9% Retroceso vertical"
+              ],
+              "desventajas": [
+                "+8.0% Tiempo de apuntado con la mira"
+              ]
+            },
+            {
+              "nombre": "Empuñadura frontal de ranger",
+              "ranura": "Acople",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 5,
+                "movilidad": -8,
+                "alcance": 0,
+                "control": 7
+              },
+              "ventajas": [
+                "-12.9% Retroceso vertical",
+                "-12.2% Dispersión al apuntar",
+                "-3.7% Retroceso horizontal"
+              ],
+              "desventajas": [
+                "-10.0% Velocidad al moverte apuntando",
+                "+15.0% Tiempo de apuntado con la mira"
+              ]
+            },
+            {
+              "nombre": "Empuñadura frontal táctica A",
+              "ranura": "Acople",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 3,
+                "movilidad": -1,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "-10.0% Dispersión al apuntar"
+              ],
+              "desventajas": [
+                "-1.0% Velocidad de movimiento",
+                "-5.0% Velocidad al moverte apuntando"
+              ]
+            },
+            {
+              "nombre": "Acople de lanzador",
+              "ranura": "Acople",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": 0,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "Acople de lanzador disponible (MJ)"
+              ],
+              "desventajas": []
+            },
+            {
+              "nombre": "Adhesivo de empuñadura granulado",
+              "ranura": "Agarre trasero",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 6,
+                "movilidad": -1,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "-11.6% Dispersión al apuntar"
+              ],
+              "desventajas": [
+                "-4.0% Velocidad al moverte apuntando"
+              ]
+            },
+            {
+              "nombre": "Empuñadura de adhesivo engomado",
+              "ranura": "Agarre trasero",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": -3,
+                "movilidad": 0,
+                "alcance": 0,
+                "control": 6
+              },
+              "ventajas": [
+                "-13.2% Retroceso vertical"
+              ],
+              "desventajas": [
+                "+9.2% Dispersión al apuntar"
+              ]
+            },
+            {
+              "nombre": "Adhesivo de empuñadura punteado",
+              "ranura": "Agarre trasero",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": -5,
+                "movilidad": 4,
+                "alcance": 0,
+                "control": -2
+              },
+              "ventajas": [
+                "-5.0% Tiempo de apuntado con la mira",
+                "-15.0% Retardo para esprintar al disparar"
+              ],
+              "desventajas": [
+                "+12.0% Dispersión al apuntar",
+                "+3.2% Retroceso horizontal",
+                "+3.2% Retroceso vertical"
+              ]
+            },
+            {
+              "nombre": "Cargador ampliado a 40 balas",
+              "ranura": "Munición",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": -1,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "+10 Capacidad del cargador"
+              ],
+              "desventajas": [
+                "-2.0% Velocidad de movimiento",
+                "+5.0% Tiempo de recarga"
+              ]
+            },
+            {
+              "nombre": "Cargador ampliado a 50 balas",
+              "ranura": "Munición",
+              "cambios": {
+                "dano": 0,
+                "cadencia": 0,
+                "precision": 0,
+                "movilidad": -3,
+                "alcance": 0,
+                "control": 0
+              },
+              "ventajas": [
+                "+20 Capacidad del cargador"
+              ],
+              "desventajas": [
+                "-3.0% Velocidad de movimiento",
+                "+9.0% Tiempo de recarga",
+                "+3.5% Tiempo de apuntado con la mira"
+              ]
+            }
+          ]
+        },
+        {
+          "nombre": "BK57",
+          "categoria": "Fusil de asalto",
+          "stats": {
+            "dano": 31,
+            "cadencia": 65,
+            "precision": 57,
+            "movilidad": 83,
+            "alcance": 49,
+            "control": 69
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "LK24",
+          "categoria": "Fusil de asalto",
+          "stats": {
+            "dano": 28,
+            "cadencia": 63,
+            "precision": 61,
+            "movilidad": 78,
+            "alcance": 54,
+            "control": 51
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "ICR-1",
+          "categoria": "Fusil de asalto",
+          "stats": {
+            "dano": 31,
+            "cadencia": 60,
+            "precision": 69,
+            "movilidad": 82,
+            "alcance": 54,
+            "control": 61
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "Man-O-War",
+          "categoria": "Fusil de asalto",
+          "stats": {
+            "dano": 37,
+            "cadencia": 50,
+            "precision": 69,
+            "movilidad": 69,
+            "alcance": 56,
+            "control": 53
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "KN-44",
+          "categoria": "Fusil de asalto",
+          "stats": {
+            "dano": 29,
+            "cadencia": 62,
+            "precision": 55,
+            "movilidad": 80,
+            "alcance": 51,
+            "control": 58
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "HBRa3",
+          "categoria": "Fusil de asalto",
+          "stats": {
+            "dano": 26,
+            "cadencia": 69,
+            "precision": 55,
+            "movilidad": 80,
+            "alcance": 48,
+            "control": 52
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "HVK-30",
+          "categoria": "Fusil de asalto",
+          "stats": {
+            "dano": 24,
+            "cadencia": 71,
+            "precision": 55,
+            "movilidad": 76,
+            "alcance": 51,
+            "control": 58
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "DR-H",
+          "categoria": "Fusil de asalto",
+          "stats": {
+            "dano": 32,
+            "cadencia": 57,
+            "precision": 63,
+            "movilidad": 79,
+            "alcance": 54,
+            "control": 57
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "Peacekeeper MK2",
+          "categoria": "Fusil de asalto",
+          "stats": {
+            "dano": 28,
+            "cadencia": 65,
+            "precision": 58,
+            "movilidad": 82,
+            "alcance": 50,
+            "control": 54
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "FR .556",
+          "categoria": "Fusil de asalto",
+          "stats": {
+            "dano": 30,
+            "cadencia": 66,
+            "precision": 86,
+            "movilidad": 68,
+            "alcance": 50,
+            "control": 45
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "AS VAL",
+          "categoria": "Fusil de asalto",
+          "stats": {
+            "dano": 28,
+            "cadencia": 80,
+            "precision": 44,
+            "movilidad": 83,
+            "alcance": 50,
+            "control": 47
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "CR-56 AMAX",
+          "categoria": "Fusil de asalto",
+          "stats": {
+            "dano": 27,
+            "cadencia": 70,
+            "precision": 50,
+            "movilidad": 76,
+            "alcance": 51,
+            "control": 51
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "M13",
+          "categoria": "Fusil de asalto",
+          "stats": {
+            "dano": 24,
+            "cadencia": 88,
+            "precision": 56,
+            "movilidad": 72,
+            "alcance": 53,
+            "control": 43
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "Swordfish",
+          "categoria": "Fusil de asalto",
+          "stats": {
+            "dano": 24,
+            "cadencia": 99,
+            "precision": 56,
+            "movilidad": 72,
+            "alcance": 56,
+            "control": 43
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "Kilo 141",
+          "categoria": "Fusil de asalto",
+          "stats": {
+            "dano": 29,
+            "cadencia": 68,
+            "precision": 57,
+            "movilidad": 79,
+            "alcance": 54,
+            "control": 55
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "Oden",
+          "categoria": "Fusil de asalto",
+          "stats": {
+            "dano": 48,
+            "cadencia": 45,
+            "precision": 56,
+            "movilidad": 69,
+            "alcance": 64,
+            "control": 32
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "Krig 6",
+          "categoria": "Fusil de asalto",
+          "stats": {
+            "dano": 31,
+            "cadencia": 65,
+            "precision": 62,
+            "movilidad": 79,
+            "alcance": 56,
+            "control": 56
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "EM2",
+          "categoria": "Fusil de asalto",
+          "stats": {
+            "dano": 36,
+            "cadencia": 53,
+            "precision": 73,
+            "movilidad": 75,
+            "alcance": 53,
+            "control": 73
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "Maddox",
+          "categoria": "Fusil de asalto",
+          "stats": {
+            "dano": 28,
+            "cadencia": 72,
+            "precision": 48,
+            "movilidad": 83,
+            "alcance": 48,
+            "control": 62
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "FFAR 1",
+          "categoria": "Fusil de asalto",
+          "stats": {
+            "dano": 24,
+            "cadencia": 90,
+            "precision": 42,
+            "movilidad": 80,
+            "alcance": 52,
+            "control": 42
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "Grau 5.56",
+          "categoria": "Fusil de asalto",
+          "stats": {
+            "dano": 27,
+            "cadencia": 73,
+            "precision": 50,
+            "movilidad": 85,
+            "alcance": 54,
+            "control": 59
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "Groza",
+          "categoria": "Fusil de asalto",
+          "stats": {
+            "dano": 26,
+            "cadencia": 75,
+            "precision": 51,
+            "movilidad": 85,
+            "alcance": 46,
+            "control": 52
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "Type 19",
+          "categoria": "Fusil de asalto",
+          "stats": {
+            "dano": 28,
+            "cadencia": 75,
+            "precision": 54,
+            "movilidad": 83,
+            "alcance": 53,
+            "control": 50
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "BP50",
+          "categoria": "Fusil de asalto",
+          "stats": {
+            "dano": 24,
+            "cadencia": 81,
+            "precision": 54,
+            "movilidad": 83,
+            "alcance": 53,
+            "control": 50
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "LAG 53",
+          "categoria": "Fusil de asalto",
+          "stats": {
+            "dano": 46,
+            "cadencia": 45,
+            "precision": 54,
+            "movilidad": 83,
+            "alcance": 53,
+            "control": 50
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "XM4",
+          "categoria": "Fusil de asalto",
+          "stats": {
+            "dano": 28,
+            "cadencia": 75,
+            "precision": 53,
+            "movilidad": 68,
+            "alcance": 47,
+            "control": 50
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "Vargo-S",
+          "categoria": "Fusil de asalto",
+          "stats": {
+            "dano": 31,
+            "cadencia": 65,
+            "precision": 55,
+            "movilidad": 78,
+            "alcance": 54,
+            "control": 43
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "RAM-7",
+          "categoria": "Fusil de asalto",
+          "stats": {
+            "dano": 25,
+            "cadencia": 85,
+            "precision": 46,
+            "movilidad": 83,
+            "alcance": 51,
+            "control": 43
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "Lachmann-556",
+          "categoria": "Fusil de asalto",
+          "stats": {
+            "dano": 29,
+            "cadencia": 72,
+            "precision": 53,
+            "movilidad": 73,
+            "alcance": 54,
+            "control": 62
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "BAL-27",
+          "categoria": "Fusil de asalto",
+          "stats": {
+            "dano": 27,
+            "cadencia": 83,
+            "precision": 54,
+            "movilidad": 83,
+            "alcance": 53,
+            "control": 50
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "ISO Hemlock",
+          "categoria": "Fusil de asalto",
+          "stats": {
+            "dano": 34,
+            "cadencia": 60,
+            "precision": 54,
+            "movilidad": 83,
+            "alcance": 53,
+            "control": 50
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "Cronen Squall",
+          "categoria": "Fusil de asalto",
+          "stats": {
+            "dano": 32,
+            "cadencia": 67,
+            "precision": 54,
+            "movilidad": 43,
+            "alcance": 74,
+            "control": 36
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "Grav",
+          "categoria": "Fusil de asalto",
+          "stats": {
+            "dano": 28,
+            "cadencia": 75,
+            "precision": 54,
+            "movilidad": 83,
+            "alcance": 53,
+            "control": 50
+          },
+          "accesorios": []
+        }
+      ]
+    },
+    {
+      "nombre": "Fusil de precisión",
+      "armas": [
+        {
+          "nombre": "XPR-50",
+          "categoria": "Fusil de precisión",
+          "stats": {
+            "dano": 80,
+            "cadencia": 37,
+            "precision": 73,
+            "movilidad": 51,
+            "alcance": 90,
+            "control": 40
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "Arctic .50",
+          "categoria": "Fusil de precisión",
+          "stats": {
+            "dano": 85,
+            "cadencia": 31,
+            "precision": 59,
+            "movilidad": 33,
+            "alcance": 95,
+            "control": 68
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "M21 EBR",
+          "categoria": "Fusil de precisión",
+          "stats": {
+            "dano": 91,
+            "cadencia": 37,
+            "precision": 59,
+            "movilidad": 43,
+            "alcance": 90,
+            "control": 40
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "DL Q33",
+          "categoria": "Fusil de precisión",
+          "stats": {
+            "dano": 90,
+            "cadencia": 27,
+            "precision": 59,
+            "movilidad": 32,
+            "alcance": 99,
+            "control": 32
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "Locus",
+          "categoria": "Fusil de precisión",
+          "stats": {
+            "dano": 95,
+            "cadencia": 28,
+            "precision": 59,
+            "movilidad": 35,
+            "alcance": 95,
+            "control": 34
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "NA-45",
+          "categoria": "Fusil de precisión",
+          "stats": {
+            "dano": 30,
+            "cadencia": 37,
+            "precision": 54,
+            "movilidad": 37,
+            "alcance": 95,
+            "control": 34
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "Outlaw",
+          "categoria": "Fusil de precisión",
+          "stats": {
+            "dano": 91,
+            "cadencia": 28,
+            "precision": 71,
+            "movilidad": 41,
+            "alcance": 90,
+            "control": 41
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "Rytec AMR",
+          "categoria": "Fusil de precisión",
+          "stats": {
+            "dano": 80,
+            "cadencia": 31,
+            "precision": 62,
+            "movilidad": 24,
+            "alcance": 92,
+            "control": 32
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "SVD",
+          "categoria": "Fusil de precisión",
+          "stats": {
+            "dano": 78,
+            "cadencia": 35,
+            "precision": 59,
+            "movilidad": 42,
+            "alcance": 92,
+            "control": 40
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "Koshka",
+          "categoria": "Fusil de precisión",
+          "stats": {
+            "dano": 90,
+            "cadencia": 27,
+            "precision": 62,
+            "movilidad": 34,
+            "alcance": 62,
+            "control": 40
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "ZRG 20 mm",
+          "categoria": "Fusil de precisión",
+          "stats": {
+            "dano": 95,
+            "cadencia": 27,
+            "precision": 62,
+            "movilidad": 35,
+            "alcance": 74,
+            "control": 40
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "HDR",
+          "categoria": "Fusil de precisión",
+          "stats": {
+            "dano": 91,
+            "cadencia": 27,
+            "precision": 70,
+            "movilidad": 33,
+            "alcance": 54,
+            "control": 32
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "LW3-Tundra",
+          "categoria": "Fusil de precisión",
+          "stats": {
+            "dano": 91,
+            "cadencia": 27,
+            "precision": 68,
+            "movilidad": 35,
+            "alcance": 46,
+            "control": 32
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "Fusil de tres líneas",
+          "categoria": "Fusil de precisión",
+          "stats": {
+            "dano": 80,
+            "cadencia": 27,
+            "precision": 70,
+            "movilidad": 33,
+            "alcance": 54,
+            "control": 32
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "Signal 50",
+          "categoria": "Fusil de precisión",
+          "stats": {
+            "dano": 95,
+            "cadencia": 31,
+            "precision": 70,
+            "movilidad": 33,
+            "alcance": 54,
+            "control": 32
+          },
+          "accesorios": []
+        }
+      ]
+    },
+    {
+      "nombre": "Ametralladora ligera",
+      "armas": [
+        {
+          "nombre": "S36",
+          "categoria": "Ametralladora ligera",
+          "stats": {
+            "dano": 30,
+            "cadencia": 75,
+            "precision": 45,
+            "movilidad": 61,
+            "alcance": 51,
+            "control": 47
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "UL736",
+          "categoria": "Ametralladora ligera",
+          "stats": {
+            "dano": 30,
+            "cadencia": 61,
+            "precision": 58,
+            "movilidad": 66,
+            "alcance": 70,
+            "control": 65
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "RPD",
+          "categoria": "Ametralladora ligera",
+          "stats": {
+            "dano": 31,
+            "cadencia": 65,
+            "precision": 61,
+            "movilidad": 52,
+            "alcance": 60,
+            "control": 47
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "M4LMG",
+          "categoria": "Ametralladora ligera",
+          "stats": {
+            "dano": 32,
+            "cadencia": 63,
+            "precision": 61,
+            "movilidad": 57,
+            "alcance": 58,
+            "control": 59
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "Chopper",
+          "categoria": "Ametralladora ligera",
+          "stats": {
+            "dano": 30,
+            "cadencia": 75,
+            "precision": 46,
+            "movilidad": 53,
+            "alcance": 46,
+            "control": 50
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "Holger 26",
+          "categoria": "Ametralladora ligera",
+          "stats": {
+            "dano": 31,
+            "cadencia": 70,
+            "precision": 53,
+            "movilidad": 59,
+            "alcance": 60,
+            "control": 59
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "Hades",
+          "categoria": "Ametralladora ligera",
+          "stats": {
+            "dano": 33,
+            "cadencia": 65,
+            "precision": 57,
+            "movilidad": 58,
+            "alcance": 53,
+            "control": 60
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "PKM",
+          "categoria": "Ametralladora ligera",
+          "stats": {
+            "dano": 33,
+            "cadencia": 63,
+            "precision": 64,
+            "movilidad": 31,
+            "alcance": 58,
+            "control": 49
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "Dingo",
+          "categoria": "Ametralladora ligera",
+          "stats": {
+            "dano": 30,
+            "cadencia": 72,
+            "precision": 54,
+            "movilidad": 53,
+            "alcance": 49,
+            "control": 54
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "Bruen MK9",
+          "categoria": "Ametralladora ligera",
+          "stats": {
+            "dano": 30,
+            "cadencia": 75,
+            "precision": 49,
+            "movilidad": 53,
+            "alcance": 50,
+            "control": 58
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "MG42",
+          "categoria": "Ametralladora ligera",
+          "stats": {
+            "dano": 22,
+            "cadencia": 103,
+            "precision": 40,
+            "movilidad": 49,
+            "alcance": 54,
+            "control": 40
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "RAAL MG",
+          "categoria": "Ametralladora ligera",
+          "stats": {
+            "dano": 34,
+            "cadencia": 57,
+            "precision": 72,
+            "movilidad": 32,
+            "alcance": 68,
+            "control": 65
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "MG 82",
+          "categoria": "Ametralladora ligera",
+          "stats": {
+            "dano": 24,
+            "cadencia": 90,
+            "precision": 40,
+            "movilidad": 49,
+            "alcance": 54,
+            "control": 40
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "DP27",
+          "categoria": "Ametralladora ligera",
+          "stats": {
+            "dano": 24,
+            "cadencia": 90,
+            "precision": 40,
+            "movilidad": 49,
+            "alcance": 54,
+            "control": 40
+          },
+          "accesorios": []
+        }
+      ]
+    },
+    {
+      "nombre": "Subfusil",
+      "armas": [
+        {
+          "nombre": "Razorback",
+          "categoria": "Subfusil",
+          "stats": {
+            "dano": 33,
+            "cadencia": 62,
+            "precision": 60,
+            "movilidad": 94,
+            "alcance": 47,
+            "control": 57
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "RUS-79U",
+          "categoria": "Subfusil",
+          "stats": {
+            "dano": 28,
+            "cadencia": 76,
+            "precision": 51,
+            "movilidad": 98,
+            "alcance": 46,
+            "control": 50
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "Chicom",
+          "categoria": "Subfusil",
+          "stats": {
+            "dano": 32,
+            "cadencia": 80,
+            "precision": 63,
+            "movilidad": 105,
+            "alcance": 43,
+            "control": 57
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "PDW-57",
+          "categoria": "Subfusil",
+          "stats": {
+            "dano": 27,
+            "cadencia": 75,
+            "precision": 54,
+            "movilidad": 100,
+            "alcance": 44,
+            "control": 50
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "MSMC",
+          "categoria": "Subfusil",
+          "stats": {
+            "dano": 26,
+            "cadencia": 92,
+            "precision": 37,
+            "movilidad": 113,
+            "alcance": 41,
+            "control": 27
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "HG 40",
+          "categoria": "Subfusil",
+          "stats": {
+            "dano": 30,
+            "cadencia": 66,
+            "precision": 59,
+            "movilidad": 100,
+            "alcance": 48,
+            "control": 50
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "Pharo",
+          "categoria": "Subfusil",
+          "stats": {
+            "dano": 34,
+            "cadencia": 88,
+            "precision": 49,
+            "movilidad": 102,
+            "alcance": 43,
+            "control": 39
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "GKS",
+          "categoria": "Subfusil",
+          "stats": {
+            "dano": 34,
+            "cadencia": 60,
+            "precision": 62,
+            "movilidad": 95,
+            "alcance": 50,
+            "control": 59
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "Cordite",
+          "categoria": "Subfusil",
+          "stats": {
+            "dano": 24,
+            "cadencia": 80,
+            "precision": 46,
+            "movilidad": 93,
+            "alcance": 53,
+            "control": 44
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "QQ9",
+          "categoria": "Subfusil",
+          "stats": {
+            "dano": 28,
+            "cadencia": 83,
+            "precision": 40,
+            "movilidad": 102,
+            "alcance": 42,
+            "control": 42
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "Fennec",
+          "categoria": "Subfusil",
+          "stats": {
+            "dano": 23,
+            "cadencia": 111,
+            "precision": 29,
+            "movilidad": 108,
+            "alcance": 41,
+            "control": 24
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "AGR 556",
+          "categoria": "Subfusil",
+          "stats": {
+            "dano": 27,
+            "cadencia": 75,
+            "precision": 37,
+            "movilidad": 98,
+            "alcance": 47,
+            "control": 47
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "QXR",
+          "categoria": "Subfusil",
+          "stats": {
+            "dano": 23,
+            "cadencia": 86,
+            "precision": 57,
+            "movilidad": 101,
+            "alcance": 47,
+            "control": 40
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "PP19 Bizon",
+          "categoria": "Subfusil",
+          "stats": {
+            "dano": 30,
+            "cadencia": 65,
+            "precision": 62,
+            "movilidad": 102,
+            "alcance": 52,
+            "control": 64
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "MX9",
+          "categoria": "Subfusil",
+          "stats": {
+            "dano": 30,
+            "cadencia": 85,
+            "precision": 45,
+            "movilidad": 95,
+            "alcance": 41,
+            "control": 40
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "CBR4",
+          "categoria": "Subfusil",
+          "stats": {
+            "dano": 25,
+            "cadencia": 80,
+            "precision": 43,
+            "movilidad": 94,
+            "alcance": 47,
+            "control": 42
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "PPSh-41",
+          "categoria": "Subfusil",
+          "stats": {
+            "dano": 24,
+            "cadencia": 82,
+            "precision": 42,
+            "movilidad": 88,
+            "alcance": 46,
+            "control": 43
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "MAC-10",
+          "categoria": "Subfusil",
+          "stats": {
+            "dano": 24,
+            "cadencia": 120,
+            "precision": 31,
+            "movilidad": 107,
+            "alcance": 44,
+            "control": 26
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "KSP 45",
+          "categoria": "Subfusil",
+          "stats": {
+            "dano": 34,
+            "cadencia": 71,
+            "precision": 49,
+            "movilidad": 107,
+            "alcance": 46,
+            "control": 41
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "Switchblade X9",
+          "categoria": "Subfusil",
+          "stats": {
+            "dano": 27,
+            "cadencia": 84,
+            "precision": 48,
+            "movilidad": 107,
+            "alcance": 42,
+            "control": 37
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "LAPA",
+          "categoria": "Subfusil",
+          "stats": {
+            "dano": 33,
+            "cadencia": 69,
+            "precision": 56,
+            "movilidad": 104,
+            "alcance": 48,
+            "control": 57
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "OTs 9",
+          "categoria": "Subfusil",
+          "stats": {
+            "dano": 27,
+            "cadencia": 85,
+            "precision": 43,
+            "movilidad": 102,
+            "alcance": 43,
+            "control": 42
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "Striker 45",
+          "categoria": "Subfusil",
+          "stats": {
+            "dano": 34,
+            "cadencia": 60,
+            "precision": 54,
+            "movilidad": 76,
+            "alcance": 44,
+            "control": 57
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "CX-9",
+          "categoria": "Subfusil",
+          "stats": {
+            "dano": 24,
+            "cadencia": 103,
+            "precision": 35,
+            "movilidad": 101,
+            "alcance": 41,
+            "control": 32
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "TEC-9",
+          "categoria": "Subfusil",
+          "stats": {
+            "dano": 31,
+            "cadencia": 48,
+            "precision": 117,
+            "movilidad": 109,
+            "alcance": 50,
+            "control": 98
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "ISO",
+          "categoria": "Subfusil",
+          "stats": {
+            "dano": 25,
+            "cadencia": 88,
+            "precision": 39,
+            "movilidad": 100,
+            "alcance": 44,
+            "control": 33
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "USS 9",
+          "categoria": "Subfusil",
+          "stats": {
+            "dano": 34,
+            "cadencia": 60,
+            "precision": 68,
+            "movilidad": 99,
+            "alcance": 45,
+            "control": 69
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "VMP",
+          "categoria": "Subfusil",
+          "stats": {
+            "dano": 25,
+            "cadencia": 90,
+            "precision": 39,
+            "movilidad": 102,
+            "alcance": 44,
+            "control": 35
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "Sten",
+          "categoria": "Subfusil",
+          "stats": {
+            "dano": 31,
+            "cadencia": 66,
+            "precision": 55,
+            "movilidad": 95,
+            "alcance": 50,
+            "control": 47
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "LC10",
+          "categoria": "Subfusil",
+          "stats": {
+            "dano": 26,
+            "cadencia": 80,
+            "precision": 32,
+            "movilidad": 106,
+            "alcance": 46,
+            "control": 35
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "FSS Hurricane",
+          "categoria": "Subfusil",
+          "stats": {
+            "dano": 30,
+            "cadencia": 70,
+            "precision": 35,
+            "movilidad": 101,
+            "alcance": 41,
+            "control": 32
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "Static-HV",
+          "categoria": "Subfusil",
+          "stats": {
+            "dano": 27,
+            "cadencia": 82,
+            "precision": 35,
+            "movilidad": 101,
+            "alcance": 41,
+            "control": 32
+          },
+          "accesorios": []
+        }
+      ]
+    },
+    {
+      "nombre": "Escopeta",
+      "armas": [
+        {
+          "nombre": "HS2126",
+          "categoria": "Escopeta",
+          "stats": {
+            "dano": "16x8",
+            "cadencia": 49,
+            "precision": 40,
+            "movilidad": 71,
+            "alcance": 33,
+            "control": 38
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "BY15",
+          "categoria": "Escopeta",
+          "stats": {
+            "dano": "25x12",
+            "cadencia": 29,
+            "precision": 48,
+            "movilidad": 71,
+            "alcance": 40,
+            "control": 42
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "HS0405",
+          "categoria": "Escopeta",
+          "stats": {
+            "dano": "26x15",
+            "cadencia": 27,
+            "precision": 45,
+            "movilidad": 74,
+            "alcance": 37,
+            "control": 42
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "Striker",
+          "categoria": "Escopeta",
+          "stats": {
+            "dano": "20x10",
+            "cadencia": 38,
+            "precision": 49,
+            "movilidad": 73,
+            "alcance": 34,
+            "control": 42
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "KRM-262",
+          "categoria": "Escopeta",
+          "stats": {
+            "dano": "26x12",
+            "cadencia": 28,
+            "precision": 51,
+            "movilidad": 73,
+            "alcance": 39,
+            "control": 42
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "Echo",
+          "categoria": "Escopeta",
+          "stats": {
+            "dano": "21x9",
+            "cadencia": 35,
+            "precision": 49,
+            "movilidad": 82,
+            "alcance": 36,
+            "control": 42
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "R9-0",
+          "categoria": "Escopeta",
+          "stats": {
+            "dano": "17x12",
+            "cadencia": 40,
+            "precision": 49,
+            "movilidad": 86,
+            "alcance": 38,
+            "control": 42
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "JAK-12",
+          "categoria": "Escopeta",
+          "stats": {
+            "dano": "16x12",
+            "cadencia": 41,
+            "precision": 49,
+            "movilidad": 75,
+            "alcance": 33,
+            "control": 42
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "Argus",
+          "categoria": "Escopeta",
+          "stats": {
+            "dano": "28x10",
+            "cadencia": 28,
+            "precision": 60,
+            "movilidad": 81,
+            "alcance": 38,
+            "control": 42
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "VLK Rogue",
+          "categoria": "Escopeta",
+          "stats": {
+            "dano": "34x8",
+            "cadencia": 31,
+            "precision": 85,
+            "movilidad": 85,
+            "alcance": 34,
+            "control": 32
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "Einhorn Revolving",
+          "categoria": "Escopeta",
+          "stats": {
+            "dano": "18x12",
+            "cadencia": 40,
+            "precision": 35,
+            "movilidad": 75,
+            "alcance": 40,
+            "control": 35
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "MX Guardian",
+          "categoria": "Escopeta",
+          "stats": {
+            "dano": "24x8",
+            "cadencia": 46,
+            "precision": 60,
+            "movilidad": 81,
+            "alcance": 38,
+            "control": 42
+          },
+          "accesorios": []
+        }
+      ]
+    },
+    {
+      "nombre": "Tirador",
+      "armas": [
+        {
+          "nombre": "Kilo con mecanismo de cerrojo",
+          "categoria": "Tirador",
+          "stats": {
+            "dano": 85,
+            "cadencia": 28,
+            "precision": 59,
+            "movilidad": 40,
+            "alcance": 90,
+            "control": 34
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "SKS",
+          "categoria": "Tirador",
+          "stats": {
+            "dano": 60,
+            "cadencia": 43,
+            "precision": 82,
+            "movilidad": 46,
+            "alcance": 62,
+            "control": 57
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "SP-R 208",
+          "categoria": "Tirador",
+          "stats": {
+            "dano": 72,
+            "cadencia": 27,
+            "precision": 63,
+            "movilidad": 40,
+            "alcance": 56,
+            "control": 34
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "MK2",
+          "categoria": "Tirador",
+          "stats": {
+            "dano": 80,
+            "cadencia": 28,
+            "precision": 54,
+            "movilidad": 43,
+            "alcance": 74,
+            "control": 36
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "Type 63",
+          "categoria": "Tirador",
+          "stats": {
+            "dano": 63,
+            "cadencia": 42,
+            "precision": 70,
+            "movilidad": 63,
+            "alcance": 60,
+            "control": 60
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "M1 Garand",
+          "categoria": "Tirador",
+          "stats": {
+            "dano": 48,
+            "cadencia": 45,
+            "precision": 54,
+            "movilidad": 83,
+            "alcance": 53,
+            "control": 50
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "SO-14",
+          "categoria": "Tirador",
+          "stats": {
+            "dano": 60,
+            "cadencia": 45,
+            "precision": 87,
+            "movilidad": 70,
+            "alcance": 54,
+            "control": 83
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "LM-S",
+          "categoria": "Tirador",
+          "stats": {
+            "dano": 69,
+            "cadencia": 40,
+            "precision": 54,
+            "movilidad": 43,
+            "alcance": 74,
+            "control": 36
+          },
+          "accesorios": []
+        }
+      ]
+    },
+    {
+      "nombre": "Pistola",
+      "armas": [
+        {
+          "nombre": "Ballesta",
+          "categoria": "Pistola",
+          "stats": {
+            "dano": 80,
+            "cadencia": 60,
+            "precision": 48,
+            "movilidad": 93,
+            "alcance": 66,
+            "control": 38
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "J358",
+          "categoria": "Pistola",
+          "stats": {
+            "dano": 82,
+            "cadencia": 35,
+            "precision": 78,
+            "movilidad": 87,
+            "alcance": 57,
+            "control": 77
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "MW11",
+          "categoria": "Pistola",
+          "stats": {
+            "dano": 35,
+            "cadencia": 40,
+            "precision": 62,
+            "movilidad": 96,
+            "alcance": 50,
+            "control": 41
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": ".50 GS",
+          "categoria": "Pistola",
+          "stats": {
+            "dano": 70,
+            "cadencia": 35,
+            "precision": 88,
+            "movilidad": 87,
+            "alcance": 50,
+            "control": 68
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "Renetti",
+          "categoria": "Pistola",
+          "stats": {
+            "dano": 28,
+            "cadencia": 74,
+            "precision": 64,
+            "movilidad": 107,
+            "alcance": 42,
+            "control": 42
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "Shorty",
+          "categoria": "Pistola",
+          "stats": {
+            "dano": "25x9",
+            "cadencia": 36,
+            "precision": 52,
+            "movilidad": 105,
+            "alcance": 38,
+            "control": 40
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "L-CAR 9",
+          "categoria": "Pistola",
+          "stats": {
+            "dano": 26,
+            "cadencia": 72,
+            "precision": 56,
+            "movilidad": 111,
+            "alcance": 37,
+            "control": 25
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "Dobvra",
+          "categoria": "Pistola",
+          "stats": {
+            "dano": 30,
+            "cadencia": 41,
+            "precision": 93,
+            "movilidad": 115,
+            "alcance": 40,
+            "control": 81
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "Pistola de clavos",
+          "categoria": "Pistola",
+          "stats": {
+            "dano": 34,
+            "cadencia": 52,
+            "precision": 74,
+            "movilidad": 111,
+            "alcance": 37,
+            "control": 79
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "Pistola ametralladora",
+          "categoria": "Pistola",
+          "stats": {
+            "dano": 19,
+            "cadencia": 89,
+            "precision": 43,
+            "movilidad": 114,
+            "alcance": 39,
+            "control": 47
+          },
+          "accesorios": []
+        }
+      ]
+    },
+    {
+      "nombre": "Cuerpo a cuerpo",
+      "armas": [
+        {
+          "nombre": "Cuerpo a cuerpo base",
+          "categoria": "Cuerpo a cuerpo",
+          "stats": {
+            "dano": 200,
+            "cadencia": 40,
+            "precision": 70,
+            "movilidad": 90,
+            "alcance": 10,
+            "control": 70
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "Cuchillo",
+          "categoria": "Cuerpo a cuerpo",
+          "stats": {
+            "dano": 200,
+            "cadencia": 40,
+            "precision": 70,
+            "movilidad": 90,
+            "alcance": 10,
+            "control": 70
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "Hacha",
+          "categoria": "Cuerpo a cuerpo",
+          "stats": {
+            "dano": 200,
+            "cadencia": 27,
+            "precision": 70,
+            "movilidad": 80,
+            "alcance": 15,
+            "control": 70
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "Pala",
+          "categoria": "Cuerpo a cuerpo",
+          "stats": {
+            "dano": 200,
+            "cadencia": 28,
+            "precision": 70,
+            "movilidad": 80,
+            "alcance": 15,
+            "control": 70
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "Bate de béisbol",
+          "categoria": "Cuerpo a cuerpo",
+          "stats": {
+            "dano": 200,
+            "cadencia": 27,
+            "precision": 70,
+            "movilidad": 90,
+            "alcance": 10,
+            "control": 70
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "Nunchakus",
+          "categoria": "Cuerpo a cuerpo",
+          "stats": {
+            "dano": 200,
+            "cadencia": 27,
+            "precision": 70,
+            "movilidad": 90,
+            "alcance": 8,
+            "control": 70
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "Katana",
+          "categoria": "Cuerpo a cuerpo",
+          "stats": {
+            "dano": 200,
+            "cadencia": 28,
+            "precision": 70,
+            "movilidad": 90,
+            "alcance": 9,
+            "control": 70
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "Buscapremios",
+          "categoria": "Cuerpo a cuerpo",
+          "stats": {
+            "dano": 200,
+            "cadencia": 40,
+            "precision": 70,
+            "movilidad": 90,
+            "alcance": 10,
+            "control": 70
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "Llave inglesa",
+          "categoria": "Cuerpo a cuerpo",
+          "stats": {
+            "dano": 200,
+            "cadencia": 28,
+            "precision": 70,
+            "movilidad": 90,
+            "alcance": 10,
+            "control": 70
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "Hoz",
+          "categoria": "Cuerpo a cuerpo",
+          "stats": {
+            "dano": 200,
+            "cadencia": 28,
+            "precision": 70,
+            "movilidad": 90,
+            "alcance": 10,
+            "control": 70
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "Machete",
+          "categoria": "Cuerpo a cuerpo",
+          "stats": {
+            "dano": 200,
+            "cadencia": 28,
+            "precision": 70,
+            "movilidad": 90,
+            "alcance": 10,
+            "control": 70
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "Palos de kali",
+          "categoria": "Cuerpo a cuerpo",
+          "stats": {
+            "dano": 200,
+            "cadencia": 45,
+            "precision": 70,
+            "movilidad": 90,
+            "alcance": 10,
+            "control": 70
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "Navaja mariposa",
+          "categoria": "Cuerpo a cuerpo",
+          "stats": {
+            "dano": 200,
+            "cadencia": 40,
+            "precision": 70,
+            "movilidad": 90,
+            "alcance": 10,
+            "control": 70
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "Sai",
+          "categoria": "Cuerpo a cuerpo",
+          "stats": {
+            "dano": 200,
+            "cadencia": 40,
+            "precision": 70,
+            "movilidad": 90,
+            "alcance": 10,
+            "control": 70
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "Cuchillo balístico",
+          "categoria": "Cuerpo a cuerpo",
+          "stats": {
+            "dano": 200,
+            "cadencia": 40,
+            "precision": 70,
+            "movilidad": 90,
+            "alcance": 10,
+            "control": 70
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "Lanza",
+          "categoria": "Cuerpo a cuerpo",
+          "stats": {
+            "dano": 200,
+            "cadencia": 40,
+            "precision": 70,
+            "movilidad": 90,
+            "alcance": 10,
+            "control": 70
+          },
+          "accesorios": []
+        }
+      ]
+    },
+    {
+      "nombre": "Lanzador",
+      "armas": [
+        {
+          "nombre": "FHJ-18",
+          "categoria": "Lanzador",
+          "stats": {
+            "dano": 300,
+            "cadencia": 40,
+            "precision": 90,
+            "movilidad": 40,
+            "alcance": 90,
+            "control": 20
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "SMRS",
+          "categoria": "Lanzador",
+          "stats": {
+            "dano": 300,
+            "cadencia": 35,
+            "precision": 70,
+            "movilidad": 40,
+            "alcance": 80,
+            "control": 20
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "Thumper",
+          "categoria": "Lanzador",
+          "stats": {
+            "dano": 150,
+            "cadencia": 35,
+            "precision": 50,
+            "movilidad": 55,
+            "alcance": 50,
+            "control": 20
+          },
+          "accesorios": []
+        },
+        {
+          "nombre": "D13 Sector",
+          "categoria": "Lanzador",
+          "stats": {
+            "dano": 100,
+            "cadencia": 60,
+            "precision": 60,
+            "movilidad": 60,
+            "alcance": 60,
+            "control": 30
+          },
+          "accesorios": []
+        }
+      ]
+    }
+  ]
+}
