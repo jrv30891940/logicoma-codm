@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c0c0e">
+  <title>LOGICOMA • ARMERO CODM</title>
+  <meta name="description" content="Constructor de clases y estadísticas de armas de Call of Duty: Mobile">
+  <link rel="icon" href="logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="clases.css">
+</head>
+<body>
+  <header class="cabecera">
+    <img class="logo" src="logo.png" alt="Logicoma">
+    <h1>Armero <span>CODM</span></h1>
+    <p class="sub">Arma tus clases y revisa estadísticas en vivo</p>
+    <nav class="nav-principal" aria-label="Navegación principal">
+      <a class="nav-link" href="index.html">Noticias</a>
+      <a class="nav-link activo" href="clases.html">Armero / Clases</a>
+    </nav>
+    <div class="franja"></div>
+  </header>
+
+  <main class="contenedor contenedor-armero">
+    <section class="controles-armero" aria-label="Buscar y filtrar armas">
+      <input id="buscador-arma" type="search" placeholder="Buscar arma (ej. AK117, DL Q33, RUS-79U)..." autocomplete="off">
+      <div id="categorias-armero" class="filtros" role="group" aria-label="Categorías de armas"></div>
+    </section>
+
+    <div class="armero-grid">
+      <section class="panel-armas" aria-label="Lista de armas">
+        <div class="panel-titulo">
+          <h2>Armas</h2>
+          <span id="contador-armas" class="contador-armas">--</span>
+        </div>
+        <div id="lista-armas" class="lista-armas">Cargando armas...</div>
+      </section>
+
+      <section id="panel-constructor" class="panel-constructor" aria-label="Constructor de clase">
+        <div id="constructor-vacio" class="estado">
+          Selecciona un arma para ver sus estadísticas y armar tu clase.
+        </div>
+
+        <div id="constructor-contenido" hidden>
+          <div class="arma-header">
+            <div>
+              <span id="arma-categoria" class="temporada-etiqueta"></span>
+              <h2 id="arma-nombre"></h2>
+            </div>
+            <span id="contador-ranuras" class="badge-ranuras">0 / 5 accesorios</span>
+          </div>
+
+          <div id="stats-panel" class="stats-panel"></div>
+
+          <div class="acciones-clase">
+            <button id="btn-copiar-clase" class="btn-accion-primario" type="button">Copiar clase</button>
+            <button id="btn-limpiar-clase" class="btn-accion-secundario" type="button">Limpiar accesorios</button>
+          </div>
+
+          <div id="resumen-efectos" class="resumen-efectos" hidden>
+            <div class="efecto-bloque">
+              <h3>Ventajas</h3>
+              <ul id="lista-ventajas"></ul>
+            </div>
+            <div class="efecto-bloque">
+              <h3>Desventajas</h3>
+              <ul id="lista-desventajas"></ul>
+            </div>
+          </div>
+
+          <div class="accesorios-seccion">
+            <h3>Accesorios disponibles</h3>
+            <div id="contenedor-accesorios"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="pie">
+    <p id="resumen-db">Base de datos en construcción — se actualiza conforme se agregan armas y accesorios.</p>
+  </footer>
+
+  <script src="clases.js"></script>
+</body>
+</html>
