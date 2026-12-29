@@ -30,12 +30,45 @@
   </header>
 
   <main class="contenedor">
+    <section id="banner-temporada" class="banner-temporada" aria-label="Cuenta regresiva de temporada" hidden>
+      <div class="temporada-info">
+        <span id="temporada-etiqueta" class="temporada-etiqueta"></span>
+        <h2 id="temporada-titulo"></h2>
+        <p id="temporada-nota" class="temporada-nota"></p>
+      </div>
+      <div id="temporada-reloj" class="temporada-reloj" aria-live="polite">
+        <div class="reloj-bloque"><strong id="cd-dias">--</strong><span>días</span></div>
+        <div class="reloj-bloque"><strong id="cd-horas">--</strong><span>hrs</span></div>
+        <div class="reloj-bloque"><strong id="cd-min">--</strong><span>min</span></div>
+        <div class="reloj-bloque"><strong id="cd-seg">--</strong><span>seg</span></div>
+      </div>
+    </section>
+
+    <section id="seccion-codigos" class="codigos-panel" aria-label="Códigos de canje">
+      <div class="codigos-cabecera">
+        <div>
+          <h2>Códigos de canje</h2>
+          <p class="codigos-sub">Copia un código activo y canjéalo en el portal oficial.</p>
+        </div>
+        <a id="btn-portal-canje" class="btn-canje" href="https://www.callofduty.com/redemption" target="_blank" rel="noopener noreferrer">Centro de canje ↗</a>
+      </div>
+      <div id="lista-codigos" class="codigos-lista"></div>
+    </section>
+
     <div class="controles">
       <input id="buscador" type="search" placeholder="Buscar noticias..." autocomplete="off">
-      <div class="filtros">
+      <div class="filtros" role="group" aria-label="Filtrar por tipo">
         <button class="filtro activo" data-filtro="todas">Todas</button>
         <button class="filtro" data-filtro="foto">Con imagen</button>
         <button class="filtro" data-filtro="video">Con video</button>
+      </div>
+      <div id="filtros-fuente" class="filtros-fuente" role="group" aria-label="Filtrar por fuente">
+        <span class="filtros-etiqueta">Fuente:</span>
+        <button class="chip-fuente activo" data-fuente="todas">Todas</button>
+        <button class="chip-fuente" data-fuente="oficial">Oficial</button>
+        <button class="chip-fuente" data-fuente="x">X / Twitter</button>
+        <button class="chip-fuente" data-fuente="youtube">YouTube</button>
+        <button class="chip-fuente" data-fuente="bilibili">Bilibili</button>
       </div>
     </div>
 
